@@ -2,28 +2,12 @@
   "brand": "AJIMODS.COM",
   "tagline": "Top Apps & Games Safely and Fast",
   "featuredTitle": "Sangat penting di ponsel Anda",
-  "latestTitle": "Game Terbaru",
+  "latestTitle": "Aplikasi Terbaru",
   "socials": {
     "youtube": "https://youtube.com/@ajieditz_1",
     "instagram": "https://instagram.com/wanofficial_1",
-    "tiktok": "https://tiktok.com/@wanofficial_1",
-    "telegram": "https://github.com/darmawan170"
+    "tiktok": "https://tiktok.com/@wanofficial_1yyy",
+    "telegram": "https://t.me/AjiMods1"
   },
-  "apps": [
-    {
-      "id": "apks-4293",
-      "name": "Apks",
-      "version": "Ffff",
-      "category": "Media",
-      "size": "12 Mb",
-      "rating": "0.0",
-      "icon": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
-      "changelog": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
-      "downloadUrl": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
-      "featured": true,
-      "bannerTitle": "AJIMODSAPK",
-      "banner": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
-      "bannerSubtitle": ""
-    }
-  ]
+  "apps": []
 }
