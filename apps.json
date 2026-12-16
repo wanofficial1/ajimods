@@ -1,22 +1,13 @@
 {
-  "brand": "AjiMods",
-  "tagline": "Official APK Mod",
+  "brand": "AJIMODS.COM",
+  "tagline": "Top Apps & Games Safely and Fast",
+  "featuredTitle": "Sangat penting di ponsel Anda",
+  "latestTitle": "Game Terbaru",
   "socials": {
     "youtube": "https://youtube.com/@ajieditz_1",
     "instagram": "https://instagram.com/wanofficial_1",
-    "tiktok": "https://tiktok.com/@wanofficial_1yyy",
-    "telegram": "https://t.me/AjiMods1"
+    "tiktok": "https://tiktok.com/@wanofficial_1",
+    "github": "https://github.com/darmawan170"
   },
-  "apps": [
-    {
-      "id": "pixellab-max-2-1-9-ajimods-2797",
-      "name": "PixelLab Max_2.1.9 AjiMods",
-      "version": "Max_2.1.9",
-      "category": "Editor",
-      "size": "56.6 MB",
-      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/83e2cb1efa3630b333d164de75f42419.jpg",
-      "changelog": "Versi lebih stabil",
-      "downloadUrl": "https://sfile.co/oGiqBQhD4g4"
-    }
-  ]
+  "apps": []
 }
