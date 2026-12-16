@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AjiMods - Admin Panel Generator</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --panel: #121621;
+      --border: #1e293b;
+      --cyan: #00f0ff;
+      --purple: #b829ea;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --text: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 720px; margin: 0 auto; }
+
+    h1 {
+      font-size: 1.4rem;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 { font-size: 1rem; color: #cbd5e1; margin-bottom: 12px; }
+
+    label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; margin-top: 10px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #090b10;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) {
+      .row, .row-3 { grid-template-columns: 1fr; }
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      width: 100%;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-cyan { background: var(--cyan); color: #000; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-success { background: var(--success); color: #000; }
+    .btn-warn { background: var(--warn); color: #000; padding: 6px 10px; width: auto; margin-top: 0; font-size: 0.75rem; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; width: auto; margin-top: 0; font-size: 0.75rem; }
+    .btn-ghost { background: transparent; border: 1px solid #475569; color: #cbd5e1; margin-top: 10px; }
+
+    .hint { font-size: 0.72rem; color: #64748b; margin-top: 4px; line-height: 1.35; }
+    .status-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      background: #090b10;
+      border: 1px solid #1e293b;
+      display: none;
+      word-break: break-word;
+    }
+    .status-box.ok { display: block; border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .status-box.err { display: block; border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    @media (max-width: 560px) {
+      .social-row { grid-template-columns: 1fr; }
+    }
+
+    .app-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: #090b10;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .app-item-info strong { display: block; font-size: 0.9rem; color: var(--cyan); }
+    .app-item-info span { font-size: 0.75rem; color: #94a3b8; }
+    .app-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    textarea#jsonOutput {
+      font-family: monospace;
+      height: 220px;
+      font-size: 0.75rem;
+      color: #38bdf8;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .check-row input[type="checkbox"] { width: auto; margin: 0; }
+  </style>
+</head>
+<body>
+
+  <h1>⚙️ AjiMods Portal Admin</h1>
+
+  <div class="card">
+    <h2>1. Koneksi Repositori & Token GitHub</h2>
+
+    <div class="row-3">
+      <div>
+        <label>Owner / Username</label>
+        <input type="text" id="ghOwner" value="ajbpr" placeholder="contoh: ajbpr" />
+      </div>
+      <div>
+        <label>Repository</label>
+        <input type="text" id="ghRepo" value="ajimods" placeholder="contoh: ajimods" />
+      </div>
+      <div>
+        <label>Branch</label>
+        <input type="text" id="ghBranch" value="main" placeholder="main" />
+      </div>
+    </div>
+
+    <label>Path File JSON</label>
+    <input type="text" id="ghPath" value="apps.json" placeholder="apps.json" />
+
+    <label>GitHub Personal Access Token (PAT)</label>
+    <input type="password" id="ghToken" placeholder="github_pat_... atau ghp_..." autocomplete="off" />
+    <div class="hint">
+      Izin: <strong>Contents: Read and write</strong> (Fine-grained PAT) atau <code>repo</code> (Classic PAT).
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" id="saveTokenLocal" />
+      <label for="saveTokenLocal" style="margin:0;cursor:pointer;">Simpan token di localStorage browser ini</label>
+    </div>
+
+    <label>Commit Message</label>
+    <input type="text" id="commitMsg" value="chore(apps): update apps.json via AjiMods Admin" />
+
+    <div class="row">
+      <button class="btn btn-purple" id="pullBtn" onclick="pullFromGitHub()">⬇️ Tarik Data dari GitHub</button>
+      <button class="btn btn-success" id="pushBtn" onclick="pushToGitHub()">🚀 Push Langsung ke GitHub</button>
+    </div>
+
+    <div id="apiStatus" class="status-box"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Identitas Portal & Sosial Media</h2>
+
+    <div class="row">
+      <div>
+        <label>Nama Brand</label>
+        <input type="text" id="brandInput" placeholder="Contoh: AjiMods" />
+      </div>
+      <div>
+        <label>Tagline / Deskripsi Singkat</label>
+        <input type="text" id="taglineInput" placeholder="Contoh: Official APK Mod & Custom Tools Repository" />
+      </div>
+    </div>
+
+    <label style="margin-top:14px;">Link Sosial Media (Kosongkan URL jika tidak dipakai)</label>
+    <div id="socialsEditor"></div>
+
+    <button type="button" class="btn btn-ghost" onclick="addSocialField()">+ Tambah Platform Sosial Media</button>
+  </div>
+
+  <div class="card">
+    <h2 id="formTitle">3. Tambah / Update Aplikasi APK</h2>
+    <input type="hidden" id="editIndex" value="-1" />
+
+    <div class="row">
+      <div>
+        <label>Nama Aplikasi</label>
+        <input type="text" id="appName" placeholder="Contoh: SimuRelay Mod" />
+      </div>
+      <div>
+        <label>Versi</label>
+        <input type="text" id="appVersion" placeholder="Contoh: v2.4.1" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Kategori</label>
+        <input type="text" id="appCategory" placeholder="Tools / Game / Media" />
+      </div>
+      <div>
+        <label>Ukuran File</label>
+        <input type="text" id="appSize" placeholder="Contoh: 18.5 MB" />
+      </div>
+    </div>
+
+    <label>URL Icon Gambar (PNG/JPG)</label>
+    <input type="text" id="appIcon" placeholder="https://..." />
+
+    <label>Link Download (MediaFire / Google Drive / SFile / GitHub)</label>
+    <input type="text" id="appDownload" placeholder="https://..." />
+
+    <label>Catatan Rilis / Fitur Mod (Changelog)</label>
+    <textarea id="appChangelog" rows="2" placeholder="Fitur baru, bypass, dark UI..."></textarea>
+
+    <button class="btn btn-cyan" id="submitBtn" onclick="saveApp()">+ Tambahkan ke Daftar</button>
+    <button class="btn btn-ghost" id="cancelEditBtn" style="display:none;" onclick="resetForm()">Batal Edit</button>
+  </div>
+
+  <div class="card">
+    <h2>4. Daftar Aplikasi (<span id="appCount">0</span>)</h2>
+    <div id="adminAppList"></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Cadangan JSON Manual</h2>
+    <textarea id="jsonOutput" readonly></textarea>
+    <button class="btn btn-cyan" onclick="copyJSON()">📋 Salin Semua Kode JSON</button>
+  </div>
+
+  <script>
+    const DRAFT_KEY = "ajimods_admin_draft_v2";
+    const CONFIG_KEY = "ajimods_gh_config_v1";
+    const TOKEN_KEY = "ajimods_gh_token_v1";
+
+    let currentFileSha = null;
+
+    let portalData = {
+      brand: "AjiMods",
+      tagline: "Official APK Mod & Custom Tools Repository",
+      socials: {
+        youtube: "https://youtube.com/@ajieditz_1",
+        instagram: "https://instagram.com/wanofficial_1",
+        tiktok: "https://tiktok.com/@wanofficial_1",
+        github: "https://github.com/darmawan170"
+      },
+      apps: []
+    };
+
+    function setStatus(msg, type = "ok") {
+      const box = document.getElementById("apiStatus");
+      box.className = `status-box ${type}`;
+      box.textContent = msg;
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function loadSavedState() {
+      const savedDraft = localStorage.getItem(DRAFT_KEY);
+      if (savedDraft) {
+        try {
+          const parsed = JSON.parse(savedDraft);
+          if (parsed && Array.isArray(parsed.apps)) {
+            portalData = {
+              brand: parsed.brand || "AjiMods",
+              tagline: parsed.tagline || "",
+              socials: parsed.socials && typeof parsed.socials === "object" ? parsed.socials : {},
+              apps: parsed.apps
+            };
+          }
+        } catch {}
+      }
+
+      const savedCfg = localStorage.getItem(CONFIG_KEY);
+      if (savedCfg) {
+        try {
+          const cfg = JSON.parse(savedCfg);
+          if (cfg.owner) document.getElementById("ghOwner").value = cfg.owner;
+          if (cfg.repo) document.getElementById("ghRepo").value = cfg.repo;
+          if (cfg.branch) document.getElementById("ghBranch").value = cfg.branch;
+          if (cfg.path) document.getElementById("ghPath").value = cfg.path;
+          if (cfg.sha) currentFileSha = cfg.sha;
+        } catch {}
+      }
+
+      const savedToken = localStorage.getItem(TOKEN_KEY);
+      if (savedToken) {
+        document.getElementById("ghToken").value = savedToken;
+        document.getElementById("saveTokenLocal").checked = true;
+      }
+    }
+
+    function renderBrandAndSocialForm() {
+      document.getElementById("brandInput").value = portalData.brand || "";
+      document.getElementById("taglineInput").value = portalData.tagline || "";
+
+      const socialsContainer = document.getElementById("socialsEditor");
+      const entries = Object.entries(portalData.socials || {});
+      if (entries.length === 0) {
+        socialsContainer.innerHTML = `<p class="hint">Belum ada link sosial media. Klik "+ Tambah Platform Sosial Media" di bawah.</p>`;
+        return;
+      }
+
+      socialsContainer.innerHTML = entries.map(([key, url], idx) => `
+        <div class="social-row">
+          <input type="text" class="social-key" data-idx="${idx}" value="${escapeAttr(key)}" placeholder="Platform (mis: youtube)" oninput="syncBrandAndSocialsFromForm()" />
+          <input type="text" class="social-url" data-idx="${idx}" value="${escapeAttr(url)}" placeholder="https://..." oninput="syncBrandAndSocialsFromForm()" />
+          <button type="button" class="btn btn-danger" onclick="removeSocialField(${idx})">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    function syncBrandAndSocialsFromForm() {
+      portalData.brand = document.getElementById("brandInput").value.trim() || "AjiMods";
+      portalData.tagline = document.getElementById("taglineInput").value.trim();
+
+      const keys = document.querySelectorAll(".social-key");
+      const urls = document.querySelectorAll(".social-url");
+      const updatedSocials = {};
+
+      keys.forEach((keyInput, i) => {
+        const cleanKey = keyInput.value.trim().toLowerCase().replace(/\s+/g, "_");
+        const cleanUrl = urls[i] ? urls[i].value.trim() : "";
+        if (cleanKey) {
+          updatedSocials[cleanKey] = cleanUrl;
+        }
+      });
+
+      portalData.socials = updatedSocials;
+      saveAndRender(false);
+    }
+
+    function addSocialField() {
+      syncBrandAndSocialsFromForm();
+      let candidate = "telegram";
+      let counter = 1;
+      while (Object.prototype.hasOwnProperty.call(portalData.socials, candidate)) {
+        candidate = `sosmed_${counter++}`;
+      }
+      portalData.socials[candidate] = "";
+      renderBrandAndSocialForm();
+      saveAndRender(false);
+    }
+
+    function removeSocialField(index) {
+      const entries = Object.entries(portalData.socials || {});
+      entries.splice(index, 1);
+      portalData.socials = Object.fromEntries(entries);
+      renderBrandAndSocialForm();
+      saveAndRender(false);
+    }
+
+    function persistConfigAndToken() {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      const path = (document.getElementById("ghPath").value.trim() || "apps.json").replace(/^\/+/, "");
+
+      localStorage.setItem(CONFIG_KEY, JSON.stringify({
+        owner, repo, branch, path, sha: currentFileSha
+      }));
+
+      const token = document.getElementById("ghToken").value.trim();
+      const keepToken = document.getElementById("saveTokenLocal").checked;
+      if (keepToken && token) {
+        localStorage.setItem(TOKEN_KEY, token);
+      } else {
+        localStorage.removeItem(TOKEN_KEY);
+      }
+
+      return { owner, repo, branch, path, token };
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = b64.replace(/\n/g, "");
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function getContentsEndpoint(owner, repo, path, branch = "") {
+      const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+      const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+      return branch ? `${base}?ref=${encodeURIComponent(branch)}` : base;
+    }
+
+    function buildHeaders(token) {
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
+      return headers;
+    }
+
+    async function pullFromGitHub() {
+      const { owner, repo, branch, path, token } = persistConfigAndToken();
+      if (!owner || !repo || !path) {
+        return setStatus("Owner, Repository, dan Path File wajib diisi.", "err");
+      }
+
+      const pullBtn = document.getElementById("pullBtn");
+      const pushBtn = document.getElementById("pushBtn");
+      pullBtn.disabled = true;
+      pushBtn.disabled = true;
+      setStatus("Mengambil data & SHA file dari GitHub...", "ok");
+
+      try {
+        const url = getContentsEndpoint(owner, repo, path, branch);
+        const res = await fetch(url, {
+          headers: buildHeaders(token),
+          cache: "no-store"
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.message || `HTTP ${res.status} saat mengambil file`);
+        }
+
+        if (!data.content) {
+          throw new Error("Respons GitHub tidak memuat konten file.");
+        }
+
+        const decodedText = base64ToUtf8(data.content);
+        const parsedJson = JSON.parse(decodedText);
+        if (!parsedJson || !Array.isArray(parsedJson.apps)) {
+          throw new Error("Struktur JSON tidak valid: properti 'apps' harus berupa array.");
+        }
+
+        portalData = {
+          brand: parsedJson.brand || "AjiMods",
+          tagline: parsedJson.tagline || "",
+          socials: parsedJson.socials && typeof parsedJson.socials === "object" ? parsedJson.socials : {},
+          apps: parsedJson.apps
+        };
+        currentFileSha = data.sha || null;
+        persistConfigAndToken();
+        resetForm();
+        renderBrandAndSocialForm();
+        saveAndRender(false);
+        setStatus(`Berhasil ditarik dari ${owner}/${repo}@${branch}:${path} (SHA: ${currentFileSha ? currentFileSha.slice(0, 7) : "baru"})`, "ok");
+      } catch (err) {
+        setStatus("Gagal menarik data: " + err.message, "err");
+      } finally {
+        pullBtn.disabled = false;
+        pushBtn.disabled = false;
+      }
+    }
+
+    async function fetchLatestShaIfNeeded(owner, repo, path, branch, token) {
+      if (currentFileSha) return currentFileSha;
+      const url = getContentsEndpoint(owner, repo, path, branch);
+      const res = await fetch(url, {
+        headers: buildHeaders(token),
+        cache: "no-store"
+      });
+      if (res.status === 404) return null;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.message || `HTTP ${res.status} saat mengecek SHA file`);
+      }
+      return data.sha || null;
+    }
+
+    async function pushToGitHub() {
+      syncBrandAndSocialsFromForm();
+      const { owner, repo, branch, path, token } = persistConfigAndToken();
+      const message = document.getElementById("commitMsg").value.trim() || "Update apps.json via AjiMods Admin";
+
+      if (!owner || !repo || !path) {
+        return setStatus("Owner, Repository, dan Path File wajib diisi.", "err");
+      }
+      if (!token) {
+        return setStatus("Masukkan GitHub Personal Access Token (PAT) terlebih dahulu.", "err");
+      }
+
+      const pullBtn = document.getElementById("pullBtn");
+      const pushBtn = document.getElementById("pushBtn");
+      pullBtn.disabled = true;
+      pushBtn.disabled = true;
+      setStatus("Menyiapkan commit dan mengirim ke GitHub API...", "ok");
+
+      try {
+        const shaToUse = await fetchLatestShaIfNeeded(owner, repo, path, branch, token);
+        const jsonString = JSON.stringify(portalData, null, 2) + "\n";
+        const payload = {
+          message,
+          content: utf8ToBase64(jsonString),
+          branch
+        };
+        if (shaToUse) {
+          payload.sha = shaToUse;
+        }
+
+        const url = getContentsEndpoint(owner, repo, path);
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: {
+            ...buildHeaders(token),
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (res.status === 409) {
+            throw new Error("Konflik SHA (409). Klik 'Tarik Data dari GitHub' dulu agar SHA tersinkron, lalu push ulang.");
+          }
+          throw new Error(result.message || `HTTP ${res.status} saat push ke GitHub`);
+        }
+
+        currentFileSha = result.content && result.content.sha ? result.content.sha : currentFileSha;
+        persistConfigAndToken();
+        const commitShort = result.commit && result.commit.sha ? result.commit.sha.slice(0, 7) : "";
+        setStatus(`Berhasil di-push ke ${owner}/${repo} (${branch})! Commit: ${commitShort}`, "ok");
+      } catch (err) {
+        setStatus("Gagal push ke GitHub: " + err.message, "err");
+      } finally {
+        pullBtn.disabled = false;
+        pushBtn.disabled = false;
+      }
+    }
+
+    function isValidHttpUrl(value) {
+      try {
+        const u = new URL(value);
+        return u.protocol === "http:" || u.protocol === "https:";
+      } catch {
+        return false;
+      }
+    }
+
+    function saveApp() {
+      const name = document.getElementById("appName").value.trim();
+      const version = document.getElementById("appVersion").value.trim();
+      const category = document.getElementById("appCategory").value.trim() || "Tools";
+      const size = document.getElementById("appSize").value.trim() || "-";
+      const icon = document.getElementById("appIcon").value.trim();
+      const downloadUrl = document.getElementById("appDownload").value.trim();
+      const changelog = document.getElementById("appChangelog").value.trim();
+      const editIndex = parseInt(document.getElementById("editIndex").value, 10);
+
+      if (!name || !downloadUrl) {
+        return alert("Nama Aplikasi dan Link Download wajib diisi!");
+      }
+      if (!isValidHttpUrl(downloadUrl)) {
+        return alert("Link Download harus diawali http:// atau https://");
+      }
+      if (icon && !isValidHttpUrl(icon)) {
+        return alert("URL Icon harus diawali http:// atau https:// atau dikosongkan");
+      }
+
+      if (editIndex >= 0 && portalData.apps[editIndex]) {
+        const existing = portalData.apps[editIndex];
+        portalData.apps[editIndex] = {
+          ...existing,
+          name,
+          version: version || "v1.0",
+          category,
+          size,
+          icon,
+          changelog,
+          downloadUrl
+        };
+      } else {
+        const newApp = {
+          id: name.toLowerCase().replace(/[^a-z0-9]/g, "-") + "-" + Date.now().toString().slice(-4),
+          name,
+          version: version || "v1.0",
+          category,
+          size,
+          icon,
+          changelog,
+          downloadUrl
+        };
+        portalData.apps.unshift(newApp);
+      }
+
+      resetForm();
+      saveAndRender();
+    }
+
+    function startEdit(index) {
+      const app = portalData.apps[index];
+      if (!app) return;
+      document.getElementById("editIndex").value = index;
+      document.getElementById("appName").value = app.name || "";
+      document.getElementById("appVersion").value = app.version || "";
+      document.getElementById("appCategory").value = app.category || "";
+      document.getElementById("appSize").value = app.size || "";
+      document.getElementById("appIcon").value = app.icon || "";
+      document.getElementById("appDownload").value = app.downloadUrl || "";
+      document.getElementById("appChangelog").value = app.changelog || "";
+
+      document.getElementById("formTitle").textContent = `3. Edit Aplikasi: ${app.name}`;
+      document.getElementById("submitBtn").textContent = "Simpan Perubahan";
+      document.getElementById("cancelEditBtn").style.display = "block";
+      document.getElementById("formTitle").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetForm() {
+      document.getElementById("editIndex").value = "-1";
+      ["appName", "appVersion", "appCategory", "appSize", "appIcon", "appDownload", "appChangelog"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("formTitle").textContent = "3. Tambah / Update Aplikasi APK";
+      document.getElementById("submitBtn").textContent = "+ Tambahkan ke Daftar";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    function deleteApp(index) {
+      if (confirm(`Hapus ${portalData.apps[index].name}?`)) {
+        portalData.apps.splice(index, 1);
+        if (parseInt(document.getElementById("editIndex").value, 10) === index) {
+          resetForm();
+        }
+        saveAndRender();
+      }
+    }
+
+    function saveAndRender(rerenderBrandForm = false) {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(portalData));
+      document.getElementById("appCount").textContent = portalData.apps.length;
+
+      if (rerenderBrandForm) {
+        renderBrandAndSocialForm();
+      }
+
+      const listEl = document.getElementById("adminAppList");
+      if (portalData.apps.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.8rem;color:#94a3b8;">Belum ada aplikasi di daftar.</p>`;
+      } else {
+        listEl.innerHTML = portalData.apps.map((app, i) => `
+          <div class="app-item">
+            <div class="app-item-info">
+              <strong>${app.name} (${app.version})</strong>
+              <span>${app.category} • ${app.size}</span>
+            </div>
+            <div class="app-actions">
+              <button class="btn btn-warn" onclick="startEdit(${i})">Edit</button>
+              <button class="btn btn-danger" onclick="deleteApp(${i})">Hapus</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("jsonOutput").value = JSON.stringify(portalData, null, 2);
+    }
+
+    async function copyJSON() {
+      const text = document.getElementById("jsonOutput").value;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const output = document.getElementById("jsonOutput");
+          output.select();
+          document.execCommand("copy");
+        }
+        alert("JSON berhasil disalin!");
+      } catch {
+        alert("Gagal menyalin otomatis. Silakan salin manual dari kotak teks.");
+      }
+    }
+
+    ["ghOwner", "ghRepo", "ghBranch", "ghPath", "ghToken", "saveTokenLocal"].forEach(id => {
+      document.getElementById(id).addEventListener("change", persistConfigAndToken);
+    });
+
+    ["brandInput", "taglineInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", syncBrandAndSocialsFromForm);
+    });
+
+    loadSavedState();
+    saveAndRender(true);
+  </script>
+</body>
+</html>
