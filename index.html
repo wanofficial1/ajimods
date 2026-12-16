@@ -3,198 +3,626 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AjiMods</title>
+  <title>AJIMODS.COM</title>
   <style>
     :root {
-      --bg: #090b10;
-      --card: rgba(18, 22, 33, 0.85);
-      --border: rgba(0, 240, 255, 0.2);
-      --cyan: #00f0ff;
-      --purple: #b829ea;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --soft: #f5f7fa;
+      --line: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-soft: #dcfce7;
+      --orange: #ea580c;
+      --star: #f59e0b;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body {
       background: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(184, 41, 234, 0.08), transparent 40%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    header {
-      padding: 24px 16px 16px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      background: rgba(9, 11, 16, 0.9);
-      backdrop-filter: blur(10px);
+    /* Top Header */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
     }
-    .brand-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
-    }
-    .tagline { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-
-    .social-bar {
+    .topbar-main {
+      max-width: 920px;
+      margin: 0 auto;
+      height: 54px;
+      padding: 0 14px;
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
     }
-    .social-btn {
-      font-size: 0.75rem;
-      padding: 5px 12px;
-      border-radius: 20px;
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .menu-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: #374151;
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .menu-btn:hover { background: var(--soft); }
+
+    .brand-link {
       text-decoration: none;
-      color: var(--cyan);
-      border: 1px solid var(--border);
-      background: rgba(0, 240, 255, 0.05);
-      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
-    .social-btn:hover { background: var(--cyan); color: #000; font-weight: bold; }
+    .brand-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--green);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .container { max-width: 800px; margin: 0 auto; padding: 16px; }
+    .search-trigger {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .search-trigger:hover { background: var(--soft); }
 
-    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-    .search-box {
+    .search-drawer {
+      display: none;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 8px 14px 12px;
+      border-top: 1px solid #f1f5f9;
+      background: var(--surface);
+    }
+    .search-drawer.open { display: block; }
+    .search-input {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: #fff;
-      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 0.88rem;
       outline: none;
     }
-    .search-box:focus { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.2); }
-
-    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-    .cat-btn {
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.8rem;
-      cursor: pointer;
-      white-space: nowrap;
+    .search-input:focus {
+      border-color: var(--green);
+      background: #fff;
     }
-    .cat-btn.active {
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      color: #000;
-      font-weight: 700;
+
+    /* Drawer Menu (Categories + Socials) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 200;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 270px;
+      max-width: 82vw;
+      background: #fff;
+      z-index: 201;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      padding: 18px 16px;
+      overflow-y: auto;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
+    }
+    .drawer-panel.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .drawer-title { font-weight: 800; color: var(--green); font-size: 0.95rem; }
+    .drawer-close {
       border: none;
+      background: var(--soft);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #374151;
+    }
+    .drawer-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      margin: 12px 0 8px;
+    }
+    .drawer-cat-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    .drawer-cat-btn.active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+    .drawer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .drawer-social-link {
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      text-decoration: none;
+      background: #f9fafb;
     }
 
-    .app-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 600px) { .app-list { grid-template-columns: 1fr 1fr; } }
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px;
+    }
 
-    .app-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      backdrop-filter: blur(12px);
+    /* Featured Highlight Block */
+    .section-block {
+      margin-bottom: 22px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .section-icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    .more-link {
+      border: none;
+      background: transparent;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .more-link:hover { text-decoration: underline; }
+
+    /* Horizontal Featured Carousel */
+    .featured-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .featured-strip::-webkit-scrollbar { display: none; }
+
+    .promo-card {
+      flex: 0 0 86%;
+      max-width: 440px;
+      scroll-snap-align: start;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #eff6ff 0%, #f0fdf4 55%, #fefce8 100%);
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
+      min-height: 168px;
+      position: relative;
     }
-    .app-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
-
-    .app-top { display: flex; gap: 14px; align-items: center; }
-    .app-icon {
-      width: 56px;
-      height: 56px;
+    @media (min-width: 640px) {
+      .promo-card { flex: 0 0 380px; }
+    }
+    .promo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .promo-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: rgba(22, 163, 74, 0.14);
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .promo-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .promo-sub {
+      font-size: 0.76rem;
+      color: #4b5563;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .promo-thumb {
+      width: 66px;
+      height: 66px;
       border-radius: 14px;
       object-fit: cover;
-      background: #1e293b;
-      border: 1px solid rgba(255,255,255,0.1);
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
     }
-    .app-info { flex: 1; }
-    .app-name { font-size: 1.05rem; font-weight: 700; color: #fff; }
-    .app-meta {
+    .promo-footer {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
       display: flex;
-      gap: 8px;
-      font-size: 0.75rem;
-      color: var(--cyan);
-      margin-top: 4px;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .badge {
-      background: rgba(184, 41, 234, 0.2);
-      color: #e879f9;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(184, 41, 234, 0.4);
+    .promo-app-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
     }
-    .app-changelog {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin: 12px 0;
-      line-height: 1.45;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 8px 10px;
+    .promo-mini-icon {
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
-      border-left: 2px solid var(--purple);
-      white-space: pre-line;
+      object-fit: cover;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      flex-shrink: 0;
+    }
+    .promo-app-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .promo-app-cat {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .promo-cta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .btn-download {
+    /* Category Pills (Compact) */
+    .cat-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    /* 4-Column App Grid (Matching Screenshot) */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 10px;
+    }
+    @media (min-width: 680px) {
+      .app-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 18px 14px;
+      }
+    }
+
+    .grid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .grid-item:hover { background: #f9fafb; }
+
+    .grid-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: #f3f4f6;
+      border: 1px solid #eceff4;
+      margin-bottom: 6px;
+    }
+    @media (min-width: 680px) {
+      .grid-icon { width: 72px; height: 72px; border-radius: 18px; }
+    }
+
+    .grid-title {
+      font-size: 0.76rem;
+      line-height: 1.25;
+      color: #1f2937;
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      width: 100%;
+      min-height: 2.5em;
+    }
+
+    .grid-rating {
+      margin-top: 3px;
+      font-size: 0.72rem;
+      color: #6b7280;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-weight: 500;
+    }
+    .star-icon { color: var(--star); font-size: 0.75rem; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Detail & Download Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 300;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: #fff;
+      color: var(--text);
+      border-radius: 18px 18px 0 0;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    @media (min-width: 600px) {
+      .modal-card { border-radius: 18px; }
+    }
+    .modal-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+    .modal-title { font-size: 1.05rem; font-weight: 800; color: #111827; }
+    .modal-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .modal-close-x {
+      margin-left: auto;
+      border: none;
+      background: var(--soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #374151;
+    }
+    .modal-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      color: #374151;
+      line-height: 1.5;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+    .modal-dl-btn {
       display: block;
       width: 100%;
       text-align: center;
-      padding: 10px;
+      padding: 12px;
       border-radius: 10px;
-      background: linear-gradient(90deg, var(--cyan), #00a8ff);
-      color: #05080f;
-      font-weight: 800;
-      font-size: 0.85rem;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
       text-decoration: none;
-      letter-spacing: 0.5px;
-      transition: opacity 0.2s;
     }
-    .btn-download:active { transform: scale(0.98); }
-    .btn-download.disabled {
-      opacity: 0.45;
+    .modal-dl-btn:hover { background: var(--green-dark); }
+    .modal-dl-btn.disabled {
+      background: #d1d5db;
+      color: #6b7280;
       pointer-events: none;
     }
-
-    .status-msg { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.9rem; grid-column: 1 / -1; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand-title" id="brandName">AJIMODS</div>
-    <div class="tagline" id="brandTagline">Memuat...</div>
-    <div class="social-bar" id="socialLinks"></div>
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="topbar-left">
+        <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
+        <a href="javascript:void(0)" class="brand-link" onclick="resetFilters()">
+          <span class="brand-name" id="brandName">AJIMODS.COM</span>
+        </a>
+      </div>
+      <button type="button" class="search-trigger" id="toggleSearchBtn" aria-label="Cari">🔍</button>
+    </div>
+    <div class="search-drawer" id="searchDrawer">
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi, game, versi, atau kategori..." />
+    </div>
   </header>
 
-  <div class="container">
-    <div class="controls">
-      <input type="text" id="searchInput" class="search-box" placeholder="Cari aplikasi, versi, kategori, atau fitur..." />
-      <div class="categories" id="categoryBar">
-        <button class="cat-btn active" data-cat="ALL">Semua</button>
-      </div>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer-panel" id="drawerPanel">
+    <div class="drawer-head">
+      <span class="drawer-title" id="drawerBrandTitle">AJIMODS.COM</span>
+      <button type="button" class="drawer-close" onclick="closeDrawer()">✕</button>
     </div>
+    <p id="drawerTagline" style="font-size:0.78rem;color:#6b7280;line-height:1.4;"></p>
 
-    <div id="appContainer" class="app-list">
-      <div class="status-msg">Menghubungkan ke server...</div>
+    <div class="drawer-section-label">Kategori</div>
+    <div id="drawerCategories"></div>
+
+    <div class="drawer-section-label">Sosial Media</div>
+    <div class="drawer-socials" id="drawerSocials"></div>
+  </aside>
+
+  <main class="container">
+    <section class="section-block" id="featuredSection">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon" style="color:var(--orange);">🔥</span>
+          <h2 class="section-title" id="featuredTitle">Sangat penting di ponsel Anda</h2>
+        </div>
+      </div>
+      <div class="featured-strip" id="featuredStrip"></div>
+    </section>
+
+    <div class="cat-pills" id="categoryPills"></div>
+
+    <section class="section-block">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon" style="color:var(--green);">💠</span>
+          <h2 class="section-title" id="gridSectionTitle">Game Terbaru</h2>
+        </div>
+        <button type="button" class="more-link" id="toggleMoreBtn" onclick="toggleShowAll()">Lainnya</button>
+      </div>
+      <div class="app-grid" id="appGrid">
+        <div class="empty-state">Menghubungkan ke server...</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="appModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-top">
+        <img src="" alt="" class="modal-icon" id="modalIcon" />
+        <div style="min-width:0;">
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-sub" id="modalMeta"></div>
+        </div>
+        <button type="button" class="modal-close-x" onclick="closeAppModal()">✕</button>
+      </div>
+      <div class="modal-box" id="modalChangelog"></div>
+      <a href="javascript:void(0)" class="modal-dl-btn" id="modalDownloadBtn">DOWNLOAD APK</a>
     </div>
   </div>
 
@@ -202,8 +630,16 @@
     const GITHUB_JSON_URL = "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/main/apps.json";
     const FALLBACK_ICON = "https://cdn-icons-png.flaticon.com/512/2991/2991148.png";
 
+    let portalConfig = {
+      brand: "AJIMODS.COM",
+      tagline: "Top Apps & Games Safely and Fast",
+      featuredTitle: "Sangat penting di ponsel Anda",
+      latestTitle: "Game Terbaru",
+      socials: {}
+    };
     let allApps = [];
     let currentCategory = "ALL";
+    let showAllMode = false;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -213,7 +649,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    function safeUrl(url, fallback = "#") {
+    function safeUrl(url, fallback = "") {
       try {
         const u = new URL(url);
         if (u.protocol === "https:" || u.protocol === "http:") return u.href;
@@ -221,106 +657,246 @@
       return fallback;
     }
 
+    function formatRating(val) {
+      const num = parseFloat(val);
+      if (!Number.isNaN(num) && num >= 0 && num <= 5) {
+        return num.toFixed(1);
+      }
+      return "4.8";
+    }
+
     async function loadPortalData() {
-      const container = document.getElementById("appContainer");
+      const grid = document.getElementById("appGrid");
       try {
-        const response = await fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`);
-        if (!response.ok) throw new Error(`HTTP ${response.status} - Gagal mengambil JSON dari GitHub`);
+        const res = await fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} - Gagal memuat JSON`);
 
-        const data = await response.json();
+        const data = await res.json();
 
-        if (data.brand) {
-          document.getElementById("brandName").textContent = data.brand;
-          document.title = data.brand;
-        }
-        if (data.tagline) document.getElementById("brandTagline").textContent = data.tagline;
+        portalConfig = {
+          brand: data.brand || "AJIMODS.COM",
+          tagline: data.tagline || "Top Apps & Games Safely and Fast",
+          featuredTitle: data.featuredTitle || "Sangat penting di ponsel Anda",
+          latestTitle: data.latestTitle || "Game Terbaru",
+          socials: data.socials && typeof data.socials === "object" ? data.socials : {}
+        };
 
-        if (data.socials) {
-          const socialBar = document.getElementById("socialLinks");
-          socialBar.innerHTML = Object.entries(data.socials)
-            .filter(([_, url]) => safeUrl(url, "") !== "")
-            .map(([name, url]) => `<a href="${escapeHtml(safeUrl(url))}" target="_blank" rel="noopener noreferrer" class="social-btn">${escapeHtml(name.toUpperCase())}</a>`)
-            .join("");
-        }
+        document.getElementById("brandName").textContent = portalConfig.brand;
+        document.getElementById("drawerBrandTitle").textContent = portalConfig.brand;
+        document.getElementById("drawerTagline").textContent = portalConfig.tagline;
+        document.getElementById("featuredTitle").textContent = portalConfig.featuredTitle;
+        document.title = portalConfig.brand;
+
+        renderSocials();
 
         allApps = Array.isArray(data.apps) ? data.apps : [];
         buildCategories(allApps);
-        renderApps();
+        renderFeatured();
+        renderGrid();
       } catch (err) {
-        container.innerHTML = `
-          <div class="status-msg">
-            Gagal memuat daftar APK.<br>
-            <small style="color:#ef4444">${escapeHtml(err.message)}</small><br><br>
-            Pastikan URL Raw GitHub sudah benar dan internet aktif.
+        grid.innerHTML = `
+          <div class="empty-state">
+            Gagal memuat daftar aplikasi.<br>
+            <small style="color:#dc2626">${escapeHtml(err.message)}</small>
           </div>`;
       }
     }
 
+    function renderSocials() {
+      const box = document.getElementById("drawerSocials");
+      const entries = Object.entries(portalConfig.socials).filter(([_, u]) => safeUrl(u, "") !== "");
+      if (entries.length === 0) {
+        box.innerHTML = `<span style="font-size:0.75rem;color:#9ca3af;">Belum ada link sosial media</span>`;
+        return;
+      }
+      box.innerHTML = entries.map(([k, u]) => `
+        <a href="${escapeHtml(safeUrl(u))}" target="_blank" rel="noopener noreferrer" class="drawer-social-link">${escapeHtml(k.toUpperCase())}</a>
+      `).join("");
+    }
+
     function buildCategories(apps) {
-      const catBar = document.getElementById("categoryBar");
       const cats = ["ALL", ...new Set(apps.map(a => a.category).filter(Boolean))];
-      catBar.innerHTML = cats.map(c => `
-        <button class="cat-btn ${c === currentCategory ? "active" : ""}" data-cat="${escapeHtml(c)}" onclick="filterCategory(this)">
+
+      const pillsEl = document.getElementById("categoryPills");
+      pillsEl.innerHTML = cats.map(c => `
+        <button type="button" class="pill-btn ${c === currentCategory ? "active" : ""}" onclick="selectCategory('${escapeHtml(c).replace(/'/g, "\\'")}')">
           ${c === "ALL" ? "Semua" : escapeHtml(c)}
+        </button>
+      `).join("");
+
+      const drawerCatEl = document.getElementById("drawerCategories");
+      drawerCatEl.innerHTML = cats.map(c => `
+        <button type="button" class="drawer-cat-btn ${c === currentCategory ? "active" : ""}" onclick="selectCategory('${escapeHtml(c).replace(/'/g, "\\'")}', true)">
+          ${c === "ALL" ? "Semua Kategori" : escapeHtml(c)}
         </button>
       `).join("");
     }
 
-    function filterCategory(btn) {
-      currentCategory = btn.getAttribute("data-cat") || "ALL";
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderApps();
+    function selectCategory(cat, shouldCloseDrawer = false) {
+      currentCategory = cat;
+      showAllMode = false;
+      buildCategories(allApps);
+      renderGrid();
+      if (shouldCloseDrawer) closeDrawer();
     }
 
-    function renderApps() {
-      const container = document.getElementById("appContainer");
-      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+    function resetFilters() {
+      currentCategory = "ALL";
+      showAllMode = false;
+      document.getElementById("searchInput").value = "";
+      buildCategories(allApps);
+      renderGrid();
+    }
 
-      const filtered = allApps.filter(app => {
-        const matchCat = currentCategory === "ALL" || app.category === currentCategory;
-        const haystack = [
-          app.name,
-          app.version,
-          app.category,
-          app.changelog
-        ].filter(Boolean).join(" ").toLowerCase();
-        const matchText = !keyword || haystack.includes(keyword);
-        return matchCat && matchText;
-      });
+    function renderFeatured() {
+      const strip = document.getElementById("featuredStrip");
+      const section = document.getElementById("featuredSection");
+      const featuredApps = allApps.filter(a => Boolean(a.featured));
+      const items = featuredApps.length > 0 ? featuredApps : allApps.slice(0, 3);
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="status-msg">Belum ada file yang diunggah atau cocok dengan pencarian.</div>`;
+      if (items.length === 0) {
+        section.style.display = "none";
         return;
       }
+      section.style.display = "block";
 
-      container.innerHTML = filtered.map(app => {
-        const iconUrl = safeUrl(app.icon, FALLBACK_ICON);
-        const dlUrl = safeUrl(app.downloadUrl, "");
-        const hasValidLink = Boolean(dlUrl);
+      strip.innerHTML = items.map((app, idx) => {
+        const realIndex = allApps.indexOf(app);
+        const icon = safeUrl(app.icon, FALLBACK_ICON);
+        const bannerImg = safeUrl(app.banner || app.icon, FALLBACK_ICON);
+        const heading = app.bannerTitle || (idx === 0 ? `${portalConfig.brand} Store` : app.name);
+        const sub = app.bannerSubtitle || app.changelog || "100% Safe & Verified • Fast Download";
+
         return `
-          <div class="app-card">
-            <div>
-              <div class="app-top">
-                <img src="${escapeHtml(iconUrl)}" class="app-icon" alt="${escapeHtml(app.name || "icon")}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'">
-                <div class="app-info">
-                  <div class="app-name">${escapeHtml(app.name)}</div>
-                  <div class="app-meta">
-                    <span class="badge">${escapeHtml(app.category || "Mod")}</span>
-                    <span>${escapeHtml(app.version || "v1.0")}</span>
-                    <span>• ${escapeHtml(app.size || "Unknown")}</span>
-                  </div>
+          <div class="promo-card" onclick="openAppModal(${realIndex})">
+            <div class="promo-top">
+              <div style="min-width:0;">
+                <span class="promo-badge">★ Unggulan</span>
+                <div class="promo-heading">${escapeHtml(heading)}</div>
+                <div class="promo-sub">${escapeHtml(sub)}</div>
+              </div>
+              <img src="${escapeHtml(bannerImg)}" alt="" class="promo-thumb" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" />
+            </div>
+            <div class="promo-footer">
+              <div class="promo-app-info">
+                <img src="${escapeHtml(icon)}" alt="" class="promo-mini-icon" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" />
+                <div style="min-width:0;">
+                  <div class="promo-app-name">${escapeHtml(app.name)}</div>
+                  <div class="promo-app-cat">${escapeHtml(app.category || "Mod")} • ${escapeHtml(app.version || "v1.0")}</div>
                 </div>
               </div>
-              <div class="app-changelog">${escapeHtml(app.changelog || "Tidak ada catatan rilis.")}</div>
+              <span class="promo-cta">Lihat</span>
             </div>
-            <a href="${hasValidLink ? escapeHtml(dlUrl) : "javascript:void(0)"}" ${hasValidLink ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'} class="btn-download${hasValidLink ? "" : " disabled"}">${hasValidLink ? "DOWNLOAD APK" : "LINK BELUM TERSEDIA"}</a>
           </div>
         `;
       }).join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderApps);
+    function toggleShowAll() {
+      showAllMode = !showAllMode;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("appGrid");
+      const titleEl = document.getElementById("gridSectionTitle");
+      const moreBtn = document.getElementById("toggleMoreBtn");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      titleEl.textContent = currentCategory === "ALL" ? portalConfig.latestTitle : currentCategory;
+
+      const filtered = allApps.filter(app => {
+        const matchCat = currentCategory === "ALL" || app.category === currentCategory;
+        const hay = [app.name, app.version, app.category, app.changelog].filter(Boolean).join(" ").toLowerCase();
+        const matchSearch = !keyword || hay.includes(keyword);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        moreBtn.style.display = "none";
+        grid.innerHTML = `<div class="empty-state">Tidak ada aplikasi yang cocok.</div>`;
+        return;
+      }
+
+      const limit = (!showAllMode && !keyword && currentCategory === "ALL") ? 12 : filtered.length;
+      moreBtn.style.display = filtered.length > 12 ? "inline-block" : "none";
+      moreBtn.textContent = showAllMode ? "Ringkas" : "Lainnya";
+
+      const visibleApps = filtered.slice(0, limit);
+      grid.innerHTML = visibleApps.map(app => {
+        const realIndex = allApps.indexOf(app);
+        const icon = safeUrl(app.icon, FALLBACK_ICON);
+        const ratingText = formatRating(app.rating);
+
+        return `
+          <div class="grid-item" onclick="openAppModal(${realIndex})">
+            <img src="${escapeHtml(icon)}" alt="${escapeHtml(app.name)}" class="grid-icon" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" />
+            <div class="grid-title">${escapeHtml(app.name)}</div>
+            <div class="grid-rating">
+              <span>${escapeHtml(ratingText)}</span>
+              <span class="star-icon">★</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openAppModal(index) {
+      const app = allApps[index];
+      if (!app) return;
+
+      document.getElementById("modalIcon").src = safeUrl(app.icon, FALLBACK_ICON);
+      document.getElementById("modalTitle").textContent = app.name || "Aplikasi";
+      document.getElementById("modalMeta").textContent =
+        `${app.category || "Mod"} • ${app.version || "v1.0"} • ${app.size || "-"} • ★ ${formatRating(app.rating)}`;
+      document.getElementById("modalChangelog").textContent = app.changelog || "Tidak ada catatan rilis.";
+
+      const dlBtn = document.getElementById("modalDownloadBtn");
+      const validUrl = safeUrl(app.downloadUrl, "");
+      if (validUrl) {
+        dlBtn.href = validUrl;
+        dlBtn.target = "_blank";
+        dlBtn.rel = "noopener noreferrer";
+        dlBtn.className = "modal-dl-btn";
+        dlBtn.textContent = "DOWNLOAD APK";
+      } else {
+        dlBtn.href = "javascript:void(0)";
+        dlBtn.removeAttribute("target");
+        dlBtn.className = "modal-dl-btn disabled";
+        dlBtn.textContent = "LINK BELUM TERSEDIA";
+      }
+
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    function closeAppModal() {
+      document.getElementById("appModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "appModal") closeAppModal();
+    }
+
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("drawerPanel").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("drawerPanel").classList.remove("open");
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("toggleSearchBtn").addEventListener("click", () => {
+      const drawer = document.getElementById("searchDrawer");
+      drawer.classList.toggle("open");
+      if (drawer.classList.contains("open")) {
+        document.getElementById("searchInput").focus();
+      }
+    });
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+
     loadPortalData();
   </script>
 </body>
