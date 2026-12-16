@@ -169,6 +169,10 @@
       transition: opacity 0.2s;
     }
     .btn-download:active { transform: scale(0.98); }
+    .btn-download.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
 
     .status-msg { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.9rem; grid-column: 1 / -1; }
   </style>
@@ -225,13 +229,16 @@
 
         const data = await response.json();
 
-        if (data.brand) document.getElementById("brandName").textContent = data.brand;
+        if (data.brand) {
+          document.getElementById("brandName").textContent = data.brand;
+          document.title = data.brand;
+        }
         if (data.tagline) document.getElementById("brandTagline").textContent = data.tagline;
 
         if (data.socials) {
           const socialBar = document.getElementById("socialLinks");
           socialBar.innerHTML = Object.entries(data.socials)
-            .filter(([_, url]) => url)
+            .filter(([_, url]) => safeUrl(url, "") !== "")
             .map(([name, url]) => `<a href="${escapeHtml(safeUrl(url))}" target="_blank" rel="noopener noreferrer" class="social-btn">${escapeHtml(name.toUpperCase())}</a>`)
             .join("");
         }
@@ -289,7 +296,8 @@
 
       container.innerHTML = filtered.map(app => {
         const iconUrl = safeUrl(app.icon, FALLBACK_ICON);
-        const dlUrl = safeUrl(app.downloadUrl, "#");
+        const dlUrl = safeUrl(app.downloadUrl, "");
+        const hasValidLink = Boolean(dlUrl);
         return `
           <div class="app-card">
             <div>
@@ -306,7 +314,7 @@
               </div>
               <div class="app-changelog">${escapeHtml(app.changelog || "Tidak ada catatan rilis.")}</div>
             </div>
-            <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer" class="btn-download">DOWNLOAD APK</a>
+            <a href="${hasValidLink ? escapeHtml(dlUrl) : "javascript:void(0)"}" ${hasValidLink ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'} class="btn-download${hasValidLink ? "" : " disabled"}">${hasValidLink ? "DOWNLOAD APK" : "LINK BELUM TERSEDIA"}</a>
           </div>
         `;
       }).join("");
