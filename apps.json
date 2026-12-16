@@ -9,5 +9,21 @@
     "tiktok": "https://tiktok.com/@wanofficial_1",
     "github": "https://github.com/darmawan170"
   },
-  "apps": []
+  "apps": [
+    {
+      "id": "apks-4293",
+      "name": "Apks",
+      "version": "Ffff",
+      "category": "Media",
+      "size": "12 Mb",
+      "rating": "0.0",
+      "icon": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
+      "changelog": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
+      "downloadUrl": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
+      "featured": true,
+      "bannerTitle": "AJIMODSAPK",
+      "banner": "https://i.pinimg.com/736x/90/b8/fa/90b8fa98c5a0979e27158c659c4056fb.jpg",
+      "bannerSubtitle": ""
+    }
+  ]
 }
