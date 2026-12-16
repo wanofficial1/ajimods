@@ -7,5 +7,16 @@
     "tiktok": "https://tiktok.com/@wanofficial_1yyy",
     "telegram": "https://t.me/AjiMods1"
   },
-  "apps": []
+  "apps": [
+    {
+      "id": "pixellab-max-2-1-9-ajimods-2797",
+      "name": "PixelLab Max_2.1.9 AjiMods",
+      "version": "Max_2.1.9",
+      "category": "Editor",
+      "size": "56.6 MB",
+      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/83e2cb1efa3630b333d164de75f42419.jpg",
+      "changelog": "Versi lebih stabil",
+      "downloadUrl": "https://sfile.co/oGiqBQhD4g4"
+    }
+  ]
 }
