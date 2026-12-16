@@ -12,14 +12,15 @@
       --line: #e5e7eb;
       --text: #1f2937;
       --muted: #6b7280;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --green-soft: #dcfce7;
+      --accent: #16a34a;
+      --accent-text: #ffffff;
       --orange: #ea580c;
       --star: #f59e0b;
+      --radius: 14px;
+      --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-main); }
     body {
       background: var(--bg);
       color: var(--text);
@@ -57,7 +58,7 @@
       height: 34px;
       border: none;
       background: transparent;
-      color: #374151;
+      color: var(--text);
       font-size: 1.25rem;
       display: inline-flex;
       align-items: center;
@@ -78,7 +79,7 @@
       font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: 0.4px;
-      color: var(--green);
+      color: var(--accent);
       text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
@@ -90,7 +91,7 @@
       height: 34px;
       border: none;
       background: transparent;
-      color: #4b5563;
+      color: var(--text);
       font-size: 1.1rem;
       display: inline-flex;
       align-items: center;
@@ -105,7 +106,7 @@
       max-width: 920px;
       margin: 0 auto;
       padding: 8px 14px 12px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid var(--line);
       background: var(--surface);
     }
     .search-drawer.open { display: block; }
@@ -113,15 +114,15 @@
       width: 100%;
       padding: 9px 12px;
       border-radius: 8px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
+      border: 1px solid var(--line);
+      background: var(--soft);
       color: var(--text);
       font-size: 0.88rem;
       outline: none;
     }
     .search-input:focus {
-      border-color: var(--green);
-      background: #fff;
+      border-color: var(--accent);
+      background: var(--surface);
     }
 
     /* Drawer Menu (Categories + Socials) */
@@ -140,7 +141,8 @@
       bottom: 0;
       width: 270px;
       max-width: 82vw;
-      background: #fff;
+      background: var(--surface);
+      color: var(--text);
       z-index: 201;
       transform: translateX(-100%);
       transition: transform 0.22s ease;
@@ -157,7 +159,7 @@
       border-bottom: 1px solid var(--line);
       margin-bottom: 14px;
     }
-    .drawer-title { font-weight: 800; color: var(--green); font-size: 0.95rem; }
+    .drawer-title { font-weight: 800; color: var(--accent); font-size: 0.95rem; }
     .drawer-close {
       border: none;
       background: var(--soft);
@@ -166,7 +168,7 @@
       border-radius: 6px;
       cursor: pointer;
       font-weight: 700;
-      color: #374151;
+      color: var(--text);
     }
     .drawer-section-label {
       font-size: 0.72rem;
@@ -189,8 +191,8 @@
       margin-bottom: 4px;
     }
     .drawer-cat-btn.active {
-      background: var(--green-soft);
-      color: var(--green-dark);
+      background: var(--soft);
+      color: var(--accent);
       font-weight: 700;
     }
     .drawer-socials {
@@ -203,10 +205,10 @@
       font-size: 0.74rem;
       padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid #d1d5db;
-      color: #374151;
+      border: 1px solid var(--line);
+      color: var(--text);
       text-decoration: none;
-      background: #f9fafb;
+      background: var(--soft);
     }
 
     /* Main Container */
@@ -238,12 +240,12 @@
     .section-title {
       font-size: 1.02rem;
       font-weight: 700;
-      color: #111827;
+      color: var(--text);
     }
     .more-link {
       border: none;
       background: transparent;
-      color: var(--green);
+      color: var(--accent);
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -266,10 +268,10 @@
       flex: 0 0 86%;
       max-width: 440px;
       scroll-snap-align: start;
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
-      background: linear-gradient(120deg, #eff6ff 0%, #f0fdf4 55%, #fefce8 100%);
-      border: 1px solid #e2e8f0;
+      background: var(--surface);
+      border: 1px solid var(--line);
       padding: 14px;
       cursor: pointer;
       display: flex;
@@ -290,8 +292,8 @@
     .promo-badge {
       font-size: 0.68rem;
       font-weight: 700;
-      color: var(--green-dark);
-      background: rgba(22, 163, 74, 0.14);
+      color: var(--accent);
+      background: var(--soft);
       padding: 3px 8px;
       border-radius: 999px;
       display: inline-block;
@@ -300,13 +302,13 @@
     .promo-heading {
       font-size: 1rem;
       font-weight: 800;
-      color: #111827;
+      color: var(--text);
       line-height: 1.25;
       margin-bottom: 4px;
     }
     .promo-sub {
       font-size: 0.76rem;
-      color: #4b5563;
+      color: var(--muted);
       line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -316,16 +318,16 @@
     .promo-thumb {
       width: 66px;
       height: 66px;
-      border-radius: 14px;
+      border-radius: var(--radius);
       object-fit: cover;
-      background: #fff;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--soft);
+      border: 1px solid var(--line);
       flex-shrink: 0;
     }
     .promo-footer {
       margin-top: 12px;
       padding-top: 9px;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -342,14 +344,14 @@
       height: 34px;
       border-radius: 8px;
       object-fit: cover;
-      background: #fff;
-      border: 1px solid #e5e7eb;
+      background: var(--soft);
+      border: 1px solid var(--line);
       flex-shrink: 0;
     }
     .promo-app-name {
       font-size: 0.82rem;
       font-weight: 700;
-      color: #111827;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -361,9 +363,8 @@
     .promo-cta {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--green-dark);
-      background: #fff;
-      border: 1px solid #bbf7d0;
+      color: var(--accent-text);
+      background: var(--accent);
       padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
@@ -380,9 +381,9 @@
     }
     .cat-pills::-webkit-scrollbar { display: none; }
     .pill-btn {
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-      color: #374151;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
       font-size: 0.76rem;
       font-weight: 600;
       padding: 5px 12px;
@@ -391,12 +392,12 @@
       white-space: nowrap;
     }
     .pill-btn.active {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
     }
 
-    /* 4-Column App Grid (Matching Screenshot) */
+    /* 4-Column App Grid */
     .app-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -419,25 +420,25 @@
       border-radius: 10px;
       transition: background 0.15s;
     }
-    .grid-item:hover { background: #f9fafb; }
+    .grid-item:hover { background: var(--soft); }
 
     .grid-icon {
       width: 64px;
       height: 64px;
-      border-radius: 16px;
+      border-radius: var(--radius);
       object-fit: cover;
-      background: #f3f4f6;
-      border: 1px solid #eceff4;
+      background: var(--soft);
+      border: 1px solid var(--line);
       margin-bottom: 6px;
     }
     @media (min-width: 680px) {
-      .grid-icon { width: 72px; height: 72px; border-radius: 18px; }
+      .grid-icon { width: 72px; height: 72px; }
     }
 
     .grid-title {
       font-size: 0.76rem;
       line-height: 1.25;
-      color: #1f2937;
+      color: var(--text);
       font-weight: 500;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -450,7 +451,7 @@
     .grid-rating {
       margin-top: 3px;
       font-size: 0.72rem;
-      color: #6b7280;
+      color: var(--muted);
       display: inline-flex;
       align-items: center;
       gap: 2px;
@@ -484,15 +485,13 @@
     .modal-card {
       width: 100%;
       max-width: 500px;
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
-      border-radius: 18px 18px 0 0;
+      border-radius: var(--radius);
       padding: 18px;
       max-height: 88vh;
       overflow-y: auto;
-    }
-    @media (min-width: 600px) {
-      .modal-card { border-radius: 18px; }
+      border: 1px solid var(--line);
     }
     .modal-top {
       display: flex;
@@ -503,12 +502,12 @@
     .modal-icon {
       width: 62px;
       height: 62px;
-      border-radius: 15px;
+      border-radius: var(--radius);
       object-fit: cover;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
+      border: 1px solid var(--line);
+      background: var(--soft);
     }
-    .modal-title { font-size: 1.05rem; font-weight: 800; color: #111827; }
+    .modal-title { font-size: 1.05rem; font-weight: 800; color: var(--text); }
     .modal-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
     .modal-close-x {
       margin-left: auto;
@@ -519,15 +518,15 @@
       border-radius: 999px;
       cursor: pointer;
       font-weight: 700;
-      color: #374151;
+      color: var(--text);
     }
     .modal-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
+      background: var(--soft);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 11px 12px;
       font-size: 0.82rem;
-      color: #374151;
+      color: var(--text);
       line-height: 1.5;
       white-space: pre-line;
       margin-bottom: 14px;
@@ -538,16 +537,15 @@
       text-align: center;
       padding: 12px;
       border-radius: 10px;
-      background: var(--green);
-      color: #fff;
+      background: var(--accent);
+      color: var(--accent-text);
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
     }
-    .modal-dl-btn:hover { background: var(--green-dark); }
     .modal-dl-btn.disabled {
-      background: #d1d5db;
-      color: #6b7280;
+      background: var(--soft);
+      color: var(--muted);
       pointer-events: none;
     }
   </style>
@@ -575,7 +573,7 @@
       <span class="drawer-title" id="drawerBrandTitle">AJIMODS.COM</span>
       <button type="button" class="drawer-close" onclick="closeDrawer()">✕</button>
     </div>
-    <p id="drawerTagline" style="font-size:0.78rem;color:#6b7280;line-height:1.4;"></p>
+    <p id="drawerTagline" style="font-size:0.78rem;color:var(--muted);line-height:1.4;"></p>
 
     <div class="drawer-section-label">Kategori</div>
     <div id="drawerCategories"></div>
@@ -600,7 +598,7 @@
     <section class="section-block">
       <div class="section-header">
         <div class="section-title-wrap">
-          <span class="section-icon" style="color:var(--green);">💠</span>
+          <span class="section-icon" style="color:var(--accent);">💠</span>
           <h2 class="section-title" id="gridSectionTitle">Game Terbaru</h2>
         </div>
         <button type="button" class="more-link" id="toggleMoreBtn" onclick="toggleShowAll()">Lainnya</button>
@@ -630,6 +628,14 @@
     const GITHUB_JSON_URL = "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/main/apps.json";
     const FALLBACK_ICON = "https://cdn-icons-png.flaticon.com/512/2991/2991148.png";
 
+    const FONT_STACKS = {
+      system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      segoe: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+      poppins: "'Poppins', 'Segoe UI', Roboto, sans-serif",
+      serif: "Georgia, 'Times New Roman', Times, serif",
+      mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    };
+
     let portalConfig = {
       brand: "AJIMODS.COM",
       tagline: "Top Apps & Games Safely and Fast",
@@ -657,6 +663,32 @@
       return fallback;
     }
 
+    function safeHexColor(val, fallback) {
+      const s = String(val || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(s) || /^#[0-9a-fA-F]{3}$/.test(s)) return s;
+      return fallback;
+    }
+
+    function applyTheme(theme) {
+      if (!theme || typeof theme !== "object") return;
+      const root = document.documentElement.style;
+      root.setProperty("--bg", safeHexColor(theme.bgColor, "#ffffff"));
+      root.setProperty("--surface", safeHexColor(theme.surfaceColor, "#ffffff"));
+      root.setProperty("--text", safeHexColor(theme.textColor, "#1f2937"));
+      root.setProperty("--muted", safeHexColor(theme.mutedColor, "#6b7280"));
+      root.setProperty("--accent", safeHexColor(theme.accentColor, "#16a34a"));
+      root.setProperty("--accent-text", safeHexColor(theme.accentTextColor, "#ffffff"));
+
+      const radiusNum = parseInt(theme.radius, 10);
+      if (!Number.isNaN(radiusNum) && radiusNum >= 0 && radiusNum <= 32) {
+        root.setProperty("--radius", `${radiusNum}px`);
+      }
+
+      if (theme.fontFamily && FONT_STACKS[theme.fontFamily]) {
+        root.setProperty("--font-main", FONT_STACKS[theme.fontFamily]);
+      }
+    }
+
     function formatRating(val) {
       const num = parseFloat(val);
       if (!Number.isNaN(num) && num >= 0 && num <= 5) {
@@ -672,6 +704,8 @@
         if (!res.ok) throw new Error(`HTTP ${res.status} - Gagal memuat JSON`);
 
         const data = await res.json();
+
+        applyTheme(data.theme);
 
         portalConfig = {
           brand: data.brand || "AJIMODS.COM",
@@ -706,7 +740,7 @@
       const box = document.getElementById("drawerSocials");
       const entries = Object.entries(portalConfig.socials).filter(([_, u]) => safeUrl(u, "") !== "");
       if (entries.length === 0) {
-        box.innerHTML = `<span style="font-size:0.75rem;color:#9ca3af;">Belum ada link sosial media</span>`;
+        box.innerHTML = `<span style="font-size:0.75rem;color:var(--muted);">Belum ada link sosial media</span>`;
         return;
       }
       box.innerHTML = entries.map(([k, u]) => `
