@@ -2,12 +2,22 @@
   "brand": "AJIMODS.COM",
   "tagline": "Top Apps & Games Safely and Fast",
   "featuredTitle": "Sangat penting di ponsel Anda",
-  "latestTitle": "Aplikasi Terbaru",
+  "latestTitle": "Game Terbaru",
+  "theme": {
+    "bgColor": "#1500ff",
+    "surfaceColor": "#ffffff",
+    "textColor": "#000000",
+    "mutedColor": "#000000",
+    "accentColor": "#ffff00",
+    "accentTextColor": "#000000",
+    "fontFamily": "system",
+    "radius": 10
+  },
   "socials": {
     "youtube": "https://youtube.com/@ajieditz_1",
     "instagram": "https://instagram.com/wanofficial_1",
-    "tiktok": "https://tiktok.com/@wanofficial_1yyy",
-    "telegram": "https://t.me/AjiMods1"
+    "tiktok": "https://tiktok.com/@wanofficial_1",
+    "github": "https://github.com/darmawan170"
   },
   "apps": []
 }
