@@ -4,14 +4,14 @@
   "featuredTitle": "Sangat penting di ponsel Anda",
   "latestTitle": "Game Terbaru",
   "theme": {
-    "bgColor": "#1500ff",
-    "surfaceColor": "#ffffff",
-    "textColor": "#000000",
-    "mutedColor": "#000000",
-    "accentColor": "#ffff00",
-    "accentTextColor": "#000000",
+    "bgColor": "#090b10",
+    "surfaceColor": "#121621",
+    "textColor": "#f1f5f9",
+    "mutedColor": "#94a3b8",
+    "accentColor": "#00f0ff",
+    "accentTextColor": "#05080f",
     "fontFamily": "system",
-    "radius": 10
+    "radius": 14
   },
   "socials": {
     "youtube": "https://youtube.com/@ajieditz_1",
@@ -19,5 +19,21 @@
     "tiktok": "https://tiktok.com/@wanofficial_1",
     "github": "https://github.com/darmawan170"
   },
-  "apps": []
+  "apps": [
+    {
+      "id": "star-delta-motor-overload-6060",
+      "name": "STAR DELTA MOTOR OVERLOAD",
+      "version": "Tidak tersedia",
+      "category": "Template",
+      "size": "2,05 KB",
+      "rating": "4.8",
+      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/launcher_icon.png",
+      "changelog": "Rangkaian STAR DELTA MOTOR OVERLOAD yang mudah di pahami",
+      "downloadUrl": "https://sfile.co/dKLhb4XpY0h",
+      "featured": false,
+      "bannerTitle": "",
+      "banner": "",
+      "bannerSubtitle": ""
+    }
+  ]
 }
