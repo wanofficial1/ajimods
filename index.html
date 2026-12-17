@@ -314,7 +314,7 @@
               </div>
               <div class="app-changelog">${escapeHtml(app.changelog || "Tidak ada catatan rilis.")}</div>
             </div>
-            <a href="${hasValidLink ? escapeHtml(dlUrl) : "javascript:void(0)"}" ${hasValidLink ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'} class="btn-download${hasValidLink ? "" : " disabled"}">${hasValidLink ? "DOWNLOAD APK" : "LINK BELUM TERSEDIA"}</a>
+            <a href="${hasValidLink ? escapeHtml(dlUrl) : "javascript:void(0)"}" ${hasValidLink ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'} class="btn-download${hasValidLink ? "" : " disabled"}">${hasValidLink ? "DOWNLOAD" : "LINK BELUM TERSEDIA"}</a>
           </div>
         `;
       }).join("");
