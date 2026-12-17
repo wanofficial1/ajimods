@@ -8,10 +8,16 @@
     "surfaceColor": "#ffffff",
     "textColor": "#1f2937",
     "mutedColor": "#6b7280",
-    "accentColor": "#0000ff",
+    "accentColor": "#16a34a",
     "accentTextColor": "#ffffff",
-    "fontFamily": "segoe",
+    "fontFamily": "system",
     "radius": 14
+  },
+  "store": {
+    "title": "Toko AJIMODS",
+    "currency": "Rp",
+    "whatsapp": "6288994657745",
+    "note": "Pesanan akan diproses setelah konfirmasi."
   },
   "socials": {
     "youtube": "https://youtube.com/@ajieditz_1",
@@ -19,81 +25,18 @@
     "tiktok": "https://tiktok.com/@wanofficial_1",
     "github": "https://github.com/darmawan170"
   },
-  "apps": [
+  "products": [
     {
-      "id": "simurelay-mod-versi-terbaru-7210",
-      "name": "Simurelay mod versi terbaru",
-      "version": "3.0.6 AjiMods",
-      "category": "Simulasi",
-      "size": "13.09 Megabyte",
+      "id": "prod-jasa-rubah-jalur-spul-speda-motor-0492",
+      "name": "JASA RUBAH JALUR SPUL SPEDA MOTOR",
+      "price": 50000,
+      "category": "Sepeda motor",
+      "stock": 10,
       "rating": "5.0",
-      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/launcher_icon.png",
-      "changelog": "",
-      "downloadUrl": "https://sfile.co/YqwvV2RUz7N",
-      "featured": false,
-      "bannerTitle": "",
-      "banner": "",
-      "bannerSubtitle": ""
-    },
-    {
-      "id": "pixelab-max-8137",
-      "name": "PixeLab Max",
-      "version": "v23.1.9 AjiMods",
-      "category": "Editor",
-      "size": "-",
-      "rating": "4.9",
-      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/83e2cb1efa3630b333d164de75f42419.jpg",
-      "changelog": "Versi lebih stabil.",
-      "downloadUrl": "https://sfile.co/oGiqBQhD4g4",
-      "featured": true,
-      "bannerTitle": "",
-      "banner": "",
-      "bannerSubtitle": ""
-    },
-    {
-      "id": "rangkaian-dol-starter-motor-overload-yang-mudah-di-pahami-6142",
-      "name": "DOL STARTER MOTOR OVERLOAD yang mudah di pahami",
-      "version": "Tidak tersedia",
-      "category": "Template",
-      "size": "1.39 KB",
-      "rating": "4.8",
-      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/launcher_icon.png",
-      "changelog": "",
-      "downloadUrl": "https://sfile.co/NfGtC8HPnuA",
-      "featured": false,
-      "bannerTitle": "",
-      "banner": "",
-      "bannerSubtitle": ""
-    },
-    {
-      "id": "rangkaian-forward-reverse-motor-overload-yang-mudah-di-pahami-4305",
-      "name": "FORWARD REVERSE MOTOR OVERLOAD yang mudah di pahami",
-      "version": "Tidak tersedia",
-      "category": "Template",
-      "size": "1.78 KB",
-      "rating": "4.8",
-      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/launcher_icon.png",
-      "changelog": "",
-      "downloadUrl": "https://sfile.co/HNvL5VI3Wyv",
-      "featured": false,
-      "bannerTitle": "",
-      "banner": "",
-      "bannerSubtitle": ""
-    },
-    {
-      "id": "star-delta-motor-overload-6060",
-      "name": "STAR DELTA MOTOR OVERLOAD",
-      "version": "Tidak tersedia",
-      "category": "Template",
-      "size": "2,05 KB",
-      "rating": "4.8",
-      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/launcher_icon.png",
-      "changelog": "Rangkaian STAR DELTA MOTOR OVERLOAD yang mudah di pahami",
-      "downloadUrl": "https://sfile.co/dKLhb4XpY0h",
-      "featured": false,
-      "bannerTitle": "",
-      "banner": "",
-      "bannerSubtitle": ""
+      "image": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/IMG_20261218_063515.png",
+      "description": "Rubah jalur spul motor",
+      "featured": true
     }
-  ]
+  ],
+  "apps": []
 }
