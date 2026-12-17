@@ -25,7 +25,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -50,7 +50,7 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
     .menu-btn {
@@ -76,7 +76,7 @@
       min-width: 0;
     }
     .brand-name {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       letter-spacing: 0.4px;
       color: var(--accent);
@@ -86,20 +86,35 @@
       text-overflow: ellipsis;
     }
 
-    .search-trigger {
-      width: 34px;
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
       height: 34px;
-      border: none;
-      background: transparent;
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--text);
-      font-size: 1.1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
       cursor: pointer;
       border-radius: 8px;
+      padding: 0 10px;
     }
-    .search-trigger:hover { background: var(--soft); }
+    .icon-btn:hover { background: var(--soft); }
+    .cart-badge {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
 
     .search-drawer {
       display: none;
@@ -125,7 +140,32 @@
       background: var(--surface);
     }
 
-    /* Drawer Menu (Categories + Socials) */
+    /* Mode Switcher Bar */
+    .mode-bar {
+      max-width: 920px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .mode-tab {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Drawer Menu */
     .drawer-backdrop {
       display: none;
       position: fixed;
@@ -218,7 +258,6 @@
       padding: 14px;
     }
 
-    /* Featured Highlight Block */
     .section-block {
       margin-bottom: 22px;
     }
@@ -233,15 +272,8 @@
       align-items: center;
       gap: 7px;
     }
-    .section-icon {
-      font-size: 1rem;
-      line-height: 1;
-    }
-    .section-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .section-icon { font-size: 1rem; line-height: 1; }
+    .section-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
     .more-link {
       border: none;
       background: transparent;
@@ -278,11 +310,9 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 168px;
-      position: relative;
     }
-    @media (min-width: 640px) {
-      .promo-card { flex: 0 0 380px; }
-    }
+    @media (min-width: 640px) { .promo-card { flex: 0 0 380px; } }
+
     .promo-top {
       display: flex;
       justify-content: space-between;
@@ -356,10 +386,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .promo-app-cat {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
+    .promo-app-cat { font-size: 0.7rem; color: var(--muted); }
     .promo-cta {
       font-size: 0.72rem;
       font-weight: 700;
@@ -370,7 +397,7 @@
       white-space: nowrap;
     }
 
-    /* Category Pills (Compact) */
+    /* Category Pills */
     .cat-pills {
       display: flex;
       gap: 7px;
@@ -431,9 +458,7 @@
       border: 1px solid var(--line);
       margin-bottom: 6px;
     }
-    @media (min-width: 680px) {
-      .grid-icon { width: 72px; height: 72px; }
-    }
+    @media (min-width: 680px) { .grid-icon { width: 72px; height: 72px; } }
 
     .grid-title {
       font-size: 0.76rem;
@@ -459,6 +484,92 @@
     }
     .star-icon { color: var(--star); font-size: 0.75rem; }
 
+    /* E-Commerce Product Grid */
+    .store-note-banner {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .product-img {
+      width: 100%;
+      height: 126px;
+      border-radius: calc(var(--radius) - 4px);
+      object-fit: cover;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .product-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+    .product-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .product-price {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-add-cart {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add-cart:disabled {
+      background: var(--soft);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .btn-detail {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -467,7 +578,7 @@
       font-size: 0.86rem;
     }
 
-    /* Detail & Download Modal */
+    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -542,11 +653,54 @@
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
     }
     .modal-dl-btn.disabled {
       background: var(--soft);
       color: var(--muted);
       pointer-events: none;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item-title { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .cart-item-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .checkout-note-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
     }
   </style>
 </head>
@@ -560,12 +714,23 @@
           <span class="brand-name" id="brandName">AJIMODS.COM</span>
         </a>
       </div>
-      <button type="button" class="search-trigger" id="toggleSearchBtn" aria-label="Cari">🔍</button>
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" id="toggleSearchBtn" aria-label="Cari">🔍</button>
+        <button type="button" class="icon-btn" onclick="openCartModal()">
+          <span>🛒</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
     </div>
     <div class="search-drawer" id="searchDrawer">
-      <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi, game, versi, atau kategori..." />
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi, game, produk toko, atau kategori..." />
     </div>
   </header>
+
+  <div class="mode-bar">
+    <button type="button" class="mode-tab active" id="tabAppsBtn" onclick="switchView('apps')">📱 Katalog APK</button>
+    <button type="button" class="mode-tab" id="tabStoreBtn" onclick="switchView('store')">🛍️ Toko (<span id="storeItemCount">0</span>)</button>
+  </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
   <aside class="drawer-panel" id="drawerPanel">
@@ -583,33 +748,51 @@
   </aside>
 
   <main class="container">
-    <section class="section-block" id="featuredSection">
+    <div id="appsView">
+      <section class="section-block" id="featuredSection">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-icon" style="color:var(--orange);">🔥</span>
+            <h2 class="section-title" id="featuredTitle">Sangat penting di ponsel Anda</h2>
+          </div>
+        </div>
+        <div class="featured-strip" id="featuredStrip"></div>
+      </section>
+
+      <div class="cat-pills" id="categoryPills"></div>
+
+      <section class="section-block">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-icon" style="color:var(--accent);">💠</span>
+            <h2 class="section-title" id="gridSectionTitle">Game Terbaru</h2>
+          </div>
+          <button type="button" class="more-link" id="toggleMoreBtn" onclick="toggleShowAll()">Lainnya</button>
+        </div>
+        <div class="app-grid" id="appGrid">
+          <div class="empty-state">Menghubungkan ke server...</div>
+        </div>
+      </section>
+    </div>
+
+    <div id="storeView" style="display:none;">
       <div class="section-header">
         <div class="section-title-wrap">
-          <span class="section-icon" style="color:var(--orange);">🔥</span>
-          <h2 class="section-title" id="featuredTitle">Sangat penting di ponsel Anda</h2>
+          <span class="section-icon">🛍️</span>
+          <h2 class="section-title" id="storeHeading">Toko AJIMODS</h2>
         </div>
+        <button type="button" class="more-link" onclick="openCartModal()">Lihat Keranjang</button>
       </div>
-      <div class="featured-strip" id="featuredStrip"></div>
-    </section>
 
-    <div class="cat-pills" id="categoryPills"></div>
+      <div class="store-note-banner" id="storeNoteBanner">Pesanan akan diproses setelah konfirmasi.</div>
 
-    <section class="section-block">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="section-icon" style="color:var(--accent);">💠</span>
-          <h2 class="section-title" id="gridSectionTitle">Game Terbaru</h2>
-        </div>
-        <button type="button" class="more-link" id="toggleMoreBtn" onclick="toggleShowAll()">Lainnya</button>
+      <div class="product-grid" id="productGrid">
+        <div class="empty-state">Memuat produk toko...</div>
       </div>
-      <div class="app-grid" id="appGrid">
-        <div class="empty-state">Menghubungkan ke server...</div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <div class="modal-backdrop" id="appModal" onclick="closeModalOnBackdrop(event)">
+  <div class="modal-backdrop" id="appModal" onclick="closeModalOnBackdrop(event, 'appModal')">
     <div class="modal-card">
       <div class="modal-top">
         <img src="" alt="" class="modal-icon" id="modalIcon" />
@@ -617,16 +800,51 @@
           <div class="modal-title" id="modalTitle"></div>
           <div class="modal-sub" id="modalMeta"></div>
         </div>
-        <button type="button" class="modal-close-x" onclick="closeAppModal()">✕</button>
+        <button type="button" class="modal-close-x" onclick="closeModal('appModal')">✕</button>
       </div>
       <div class="modal-box" id="modalChangelog"></div>
-      <a href="javascript:void(0)" class="modal-dl-btn" id="modalDownloadBtn">DOWNLOAD</a>
+      <a href="javascript:void(0)" class="modal-dl-btn" id="modalDownloadBtn">DOWNLOAD APK</a>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="productModal" onclick="closeModalOnBackdrop(event, 'productModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <img src="" alt="" class="modal-icon" id="prodModalImg" />
+        <div style="min-width:0;">
+          <div class="modal-title" id="prodModalTitle"></div>
+          <div class="modal-sub" id="prodModalMeta"></div>
+        </div>
+        <button type="button" class="modal-close-x" onclick="closeModal('productModal')">✕</button>
+      </div>
+      <div class="modal-box" id="prodModalDesc"></div>
+      <button type="button" class="modal-dl-btn" id="prodModalAddBtn">+ Tambah ke Keranjang</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal" onclick="closeModalOnBackdrop(event, 'cartModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div style="min-width:0;">
+          <div class="modal-title">🛒 Keranjang Belanja</div>
+          <div class="modal-sub" id="cartSub">Periksa item sebelum checkout</div>
+        </div>
+        <button type="button" class="modal-close-x" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotalText">Rp 0</span>
+      </div>
+      <input type="text" id="buyerNoteInput" class="checkout-note-input" placeholder="Catatan pembeli / username / ID (opsional)..." />
+      <button type="button" class="modal-dl-btn" id="checkoutBtn" onclick="checkoutCart()">Checkout Pesanan</button>
     </div>
   </div>
 
   <script>
     const GITHUB_JSON_URL = "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/main/apps.json";
     const FALLBACK_ICON = "https://cdn-icons-png.flaticon.com/512/2991/2991148.png";
+    const CART_STORAGE_KEY = "ajimods_cart_v1";
 
     const FONT_STACKS = {
       system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -641,9 +859,18 @@
       tagline: "Top Apps & Games Safely and Fast",
       featuredTitle: "Sangat penting di ponsel Anda",
       latestTitle: "Game Terbaru",
-      socials: {}
+      socials: {},
+      store: {
+        title: "Toko AJIMODS",
+        currency: "Rp",
+        whatsapp: "",
+        note: "Pesanan akan diproses setelah konfirmasi."
+      }
     };
     let allApps = [];
+    let allProducts = [];
+    let cart = [];
+    let currentView = "apps";
     let currentCategory = "ALL";
     let showAllMode = false;
 
@@ -667,6 +894,12 @@
       const s = String(val || "").trim();
       if (/^#[0-9a-fA-F]{6}$/.test(s) || /^#[0-9a-fA-F]{3}$/.test(s)) return s;
       return fallback;
+    }
+
+    function formatPrice(num) {
+      const n = Number(num) || 0;
+      const cur = (portalConfig.store && portalConfig.store.currency) || "Rp";
+      return `${cur} ${n.toLocaleString("id-ID")}`;
     }
 
     function applyTheme(theme) {
@@ -697,6 +930,38 @@
       return "4.8";
     }
 
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = JSON.parse(raw || "[]");
+        cart = Array.isArray(parsed) ? parsed : [];
+      } catch {
+        cart = [];
+      }
+      updateCartBadge();
+    }
+
+    function saveCart() {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      document.getElementById("cartBadge").textContent = totalQty;
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById("appsView").style.display = view === "apps" ? "block" : "none";
+      document.getElementById("storeView").style.display = view === "store" ? "block" : "none";
+      document.getElementById("tabAppsBtn").classList.toggle("active", view === "apps");
+      document.getElementById("tabStoreBtn").classList.toggle("active", view === "store");
+      if (view === "store") {
+        renderProducts();
+      }
+    }
+
     async function loadPortalData() {
       const grid = document.getElementById("appGrid");
       try {
@@ -712,21 +977,33 @@
           tagline: data.tagline || "Top Apps & Games Safely and Fast",
           featuredTitle: data.featuredTitle || "Sangat penting di ponsel Anda",
           latestTitle: data.latestTitle || "Game Terbaru",
-          socials: data.socials && typeof data.socials === "object" ? data.socials : {}
+          socials: data.socials && typeof data.socials === "object" ? data.socials : {},
+          store: {
+            title: (data.store && data.store.title) || "Toko AJIMODS",
+            currency: (data.store && data.store.currency) || "Rp",
+            whatsapp: (data.store && data.store.whatsapp) || "",
+            note: (data.store && data.store.note) || "Pesanan akan diproses setelah konfirmasi."
+          }
         };
 
         document.getElementById("brandName").textContent = portalConfig.brand;
         document.getElementById("drawerBrandTitle").textContent = portalConfig.brand;
         document.getElementById("drawerTagline").textContent = portalConfig.tagline;
         document.getElementById("featuredTitle").textContent = portalConfig.featuredTitle;
+        document.getElementById("storeHeading").textContent = portalConfig.store.title;
+        document.getElementById("storeNoteBanner").textContent = portalConfig.store.note;
         document.title = portalConfig.brand;
 
         renderSocials();
 
         allApps = Array.isArray(data.apps) ? data.apps : [];
+        allProducts = Array.isArray(data.products) ? data.products : [];
+        document.getElementById("storeItemCount").textContent = allProducts.length;
+
         buildCategories(allApps);
         renderFeatured();
         renderGrid();
+        renderProducts();
       } catch (err) {
         grid.innerHTML = `
           <div class="empty-state">
@@ -779,14 +1056,21 @@
       showAllMode = false;
       document.getElementById("searchInput").value = "";
       buildCategories(allApps);
+      renderFeatured();
       renderGrid();
+      renderProducts();
     }
 
     function renderFeatured() {
       const strip = document.getElementById("featuredStrip");
       const section = document.getElementById("featuredSection");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
       const featuredApps = allApps.filter(a => Boolean(a.featured));
-      const items = featuredApps.length > 0 ? featuredApps : allApps.slice(0, 3);
+      const baseItems = featuredApps.length > 0 ? featuredApps : allApps.slice(0, 3);
+      const items = keyword
+        ? baseItems.filter(app => [app.name, app.version, app.category, app.changelog, app.bannerTitle, app.bannerSubtitle]
+            .filter(Boolean).join(" ").toLowerCase().includes(keyword))
+        : baseItems;
 
       if (items.length === 0) {
         section.style.display = "none";
@@ -875,6 +1159,177 @@
       }).join("");
     }
 
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = allProducts.filter(p => {
+        if (!keyword) return true;
+        const hay = [p.name, p.category, p.description].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(keyword);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Belum ada produk toko yang tersedia.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const realIdx = allProducts.indexOf(p);
+        const img = safeUrl(p.image, FALLBACK_ICON);
+        const stock = Number(p.stock ?? 0);
+        const outOfStock = stock <= 0;
+
+        return `
+          <div class="product-card">
+            <div>
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" class="product-img" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" />
+              <div class="product-name">${escapeHtml(p.name)}</div>
+              <div class="product-meta">${escapeHtml(p.category || "Digital")} • Stok: ${stock} • ★ ${escapeHtml(formatRating(p.rating))}</div>
+              <div class="product-price">${escapeHtml(formatPrice(p.price))}</div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn-add-cart" ${outOfStock ? "disabled" : ""} onclick="addToCart(${realIdx})">
+                ${outOfStock ? "Habis" : "+ Keranjang"}
+              </button>
+              <button type="button" class="btn-detail" onclick="openProductModal(${realIdx})">Detail</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(productIndex) {
+      const p = allProducts[productIndex];
+      if (!p) return;
+      const maxStock = Math.max(0, Number(p.stock ?? 0));
+      if (maxStock <= 0) return;
+
+      const prodId = p.id || p.name;
+      const existing = cart.find(item => item.id === prodId);
+      if (existing) {
+        if (existing.qty >= maxStock) {
+          return alert(`Maksimal stok untuk ${p.name} adalah ${maxStock}.`);
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: prodId,
+          name: p.name,
+          price: Number(p.price) || 0,
+          maxStock,
+          qty: 1
+        });
+      }
+      saveCart();
+      renderCartModal();
+    }
+
+    function changeCartQty(idx, delta) {
+      const item = cart[idx];
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty <= item.maxStock) {
+        item.qty = nextQty;
+      }
+      saveCart();
+      renderCartModal();
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function renderCartModal() {
+      const listEl = document.getElementById("cartItemsList");
+      const totalEl = document.getElementById("cartTotalText");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:20px 8px;">Keranjang masih kosong.</div>`;
+        totalEl.textContent = formatPrice(0);
+        checkoutBtn.className = "modal-dl-btn disabled";
+        return;
+      }
+
+      checkoutBtn.className = "modal-dl-btn";
+      let total = 0;
+
+      listEl.innerHTML = cart.map((item, idx) => {
+        const sub = (Number(item.price) || 0) * item.qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div style="min-width:0;">
+              <div class="cart-item-title">${escapeHtml(item.name)}</div>
+              <div class="cart-item-sub">${escapeHtml(formatPrice(item.price))} x ${item.qty} = ${escapeHtml(formatPrice(sub))}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, -1)">-</button>
+              <span style="font-size:0.82rem;font-weight:700;min-width:18px;text-align:center;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatPrice(total);
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) return;
+
+      const note = document.getElementById("buyerNoteInput").value.trim();
+      let total = 0;
+      const lines = cart.map((item, idx) => {
+        const sub = (Number(item.price) || 0) * item.qty;
+        total += sub;
+        return `${idx + 1}. ${item.name} (${item.qty}x) - ${formatPrice(sub)}`;
+      });
+
+      const summary = [
+        `Halo ${portalConfig.store.title || portalConfig.brand}, saya ingin pesan:`,
+        ...lines,
+        `Total: ${formatPrice(total)}`,
+        note ? `Catatan: ${note}` : ""
+      ].filter(Boolean).join("\n");
+
+      const waNum = (portalConfig.store && portalConfig.store.whatsapp || "").replace(/[^0-9]/g, "");
+      if (waNum) {
+        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      } else {
+        alert(summary + "\n\n(Atur nomor WhatsApp di bagian 4 Panel Admin agar checkout otomatis membuka WhatsApp)");
+      }
+    }
+
+    function openProductModal(index) {
+      const p = allProducts[index];
+      if (!p) return;
+
+      document.getElementById("prodModalImg").src = safeUrl(p.image, FALLBACK_ICON);
+      document.getElementById("prodModalTitle").textContent = p.name || "Produk";
+      document.getElementById("prodModalMeta").textContent =
+        `${formatPrice(p.price)} • ${p.category || "Digital"} • Stok: ${p.stock ?? 0} • ★ ${formatRating(p.rating)}`;
+      document.getElementById("prodModalDesc").textContent = p.description || "Tidak ada deskripsi produk.";
+
+      const addBtn = document.getElementById("prodModalAddBtn");
+      const outOfStock = Number(p.stock ?? 0) <= 0;
+      addBtn.disabled = outOfStock;
+      addBtn.className = outOfStock ? "modal-dl-btn disabled" : "modal-dl-btn";
+      addBtn.textContent = outOfStock ? "STOK HABIS" : "+ Tambah ke Keranjang";
+      addBtn.onclick = () => {
+        addToCart(index);
+        closeModal("productModal");
+        openCartModal();
+      };
+
+      document.getElementById("productModal").classList.add("open");
+    }
+
     function openAppModal(index) {
       const app = allApps[index];
       if (!app) return;
@@ -892,7 +1347,7 @@
         dlBtn.target = "_blank";
         dlBtn.rel = "noopener noreferrer";
         dlBtn.className = "modal-dl-btn";
-        dlBtn.textContent = "DOWNLOAD";
+        dlBtn.textContent = "DOWNLOAD APK";
       } else {
         dlBtn.href = "javascript:void(0)";
         dlBtn.removeAttribute("target");
@@ -903,12 +1358,12 @@
       document.getElementById("appModal").classList.add("open");
     }
 
-    function closeAppModal() {
-      document.getElementById("appModal").classList.remove("open");
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === "appModal") closeAppModal();
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
     }
 
     function openDrawer() {
@@ -929,8 +1384,21 @@
         document.getElementById("searchInput").focus();
       }
     });
-    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    document.getElementById("searchInput").addEventListener("input", () => {
+      renderFeatured();
+      renderGrid();
+      renderProducts();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("appModal");
+        closeModal("productModal");
+        closeModal("cartModal");
+        closeDrawer();
+      }
+    });
 
+    loadCart();
     loadPortalData();
   </script>
 </body>
