@@ -21,6 +21,21 @@
   },
   "apps": [
     {
+      "id": "pixelab-max-8137",
+      "name": "PixeLab Max",
+      "version": "v23.1.9 AjiMods",
+      "category": "Editor",
+      "size": "-",
+      "rating": "4.9",
+      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/83e2cb1efa3630b333d164de75f42419.jpg",
+      "changelog": "Versi lebih stabil.",
+      "downloadUrl": "https://sfile.co/oGiqBQhD4g4",
+      "featured": true,
+      "bannerTitle": "",
+      "banner": "",
+      "bannerSubtitle": ""
+    },
+    {
       "id": "rangkaian-dol-starter-motor-overload-yang-mudah-di-pahami-6142",
       "name": "Rangkaian DOL STARTER MOTOR OVERLOAD yang mudah di pahami",
       "version": "Tidak tersedia",
