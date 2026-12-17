@@ -4,12 +4,12 @@
   "featuredTitle": "Sangat penting di ponsel Anda",
   "latestTitle": "Game Terbaru",
   "theme": {
-    "bgColor": "#090b10",
-    "surfaceColor": "#121621",
-    "textColor": "#f1f5f9",
-    "mutedColor": "#94a3b8",
-    "accentColor": "#00f0ff",
-    "accentTextColor": "#05080f",
+    "bgColor": "#ffffff",
+    "surfaceColor": "#ffffff",
+    "textColor": "#1f2937",
+    "mutedColor": "#6b7280",
+    "accentColor": "#0000ff",
+    "accentTextColor": "#ffffff",
     "fontFamily": "system",
     "radius": 14
   },
