@@ -21,6 +21,21 @@
   },
   "apps": [
     {
+      "id": "simurelay-mod-versi-terbaru-7210",
+      "name": "Simurelay mod versi terbaru",
+      "version": "3.0.6 AjiMods",
+      "category": "Simulasi",
+      "size": "13.09 Megabyte",
+      "rating": "5.0",
+      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/File-foto/launcher_icon.png",
+      "changelog": "",
+      "downloadUrl": "https://sfile.co/YqwvV2RUz7N",
+      "featured": false,
+      "bannerTitle": "",
+      "banner": "",
+      "bannerSubtitle": ""
+    },
+    {
       "id": "pixelab-max-8137",
       "name": "PixeLab Max",
       "version": "v23.1.9 AjiMods",
