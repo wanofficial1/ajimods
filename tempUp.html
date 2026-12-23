@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Admin Panel PLP - AjiMods</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: rgba(18, 22, 33, 0.92);
+      --border: rgba(0, 240, 255, 0.25);
+      --cyan: #00f0ff;
+      --purple: #b829ea;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 50px; }
+
+    header {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 11, 16, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .status-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .panel h3 { font-size: 0.92rem; color: var(--cyan); margin-bottom: 10px; text-transform: uppercase; }
+
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin: 8px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0d111a;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
+    textarea { resize: vertical; min-height: 70px; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 500px) { .row { grid-template-columns: 1fr; } }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; }
+    .btn-success { background: var(--success); color: #05080f; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.75rem; }
+    .btn-edit { background: #3b82f6; color: #fff; padding: 6px 10px; font-size: 0.75rem; }
+
+    .list-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(0,0,0,0.35);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 8px;
+    }
+    .list-item img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: #1e293b; }
+    .list-info { flex: 1; min-width: 0; }
+    .list-title { font-size: 0.88rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .list-sub { font-size: 0.74rem; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cyan);
+      color: #000;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">ADMIN PLP - REALTIME</div>
+    <div class="status-badge" id="statusBadge">Memuat data...</div>
+  </header>
+
+  <div class="container">
+
+    <div class="panel">
+      <h3 id="formTitle">Tambah Template Baru</h3>
+      <input type="hidden" id="editId" value="" />
+
+      <div class="row">
+        <div>
+          <label>Nama Template</label>
+          <input type="text" id="tplName" placeholder="Misal: Banner Cyberpunk Gaming" />
+        </div>
+        <div>
+          <label>Kategori</label>
+          <select id="tplCat">
+            <option value="Logo">Logo</option>
+            <option value="Banner">Banner</option>
+            <option value="Poster">Poster</option>
+            <option value="Thumbnail">Thumbnail</option>
+            <option value="Tipografi">Tipografi</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Author / Creator</label>
+          <input type="text" id="tplAuthor" value="AjiMods" />
+        </div>
+        <div>
+          <label>Ukuran File</label>
+          <input type="text" id="tplSize" placeholder="Misal: 2.4 MB" />
+        </div>
+      </div>
+
+      <label>Link Gambar Preview</label>
+      <input type="text" id="tplPreview" placeholder="https://..." />
+
+      <label>Link Download Template (.plp / MediaFire / GDrive)</label>
+      <input type="text" id="tplDownload" placeholder="https://..." />
+
+      <label>Deskripsi / Catatan</label>
+      <textarea id="tplDesc" placeholder="No password, tinggal import di PixelLab Max..."></textarea>
+
+      <div class="btn-group">
+        <button class="btn-success" id="btnSave" onclick="saveTemplate()">Upload / Simpan Langsung</button>
+        <button class="btn-purple" onclick="resetForm()">Reset Form</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Daftar Template (<span id="tplCount">0</span>)</h3>
+      <div id="tplList"></div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FIREBASE_URL = "https://ajimods-plp-default-default-rtdb.firebaseio.com";
+
+    let templates = [];
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.background = isError ? "#ef4444" : "#00f0ff";
+      t.style.color = isError ? "#fff" : "#000";
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2600);
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`${FIREBASE_URL}/templates.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        templates = data
+          ? Object.entries(data).map(([id, val]) => ({ id, ...val })).reverse()
+          : [];
+        document.getElementById("statusBadge").textContent = "Terhubung ke Firebase";
+        renderList();
+      } catch (err) {
+        document.getElementById("statusBadge").textContent = "Gagal terhubung";
+        showToast("Gagal memuat data: " + err.message, true);
+      }
+    }
+
+    async function saveTemplate() {
+      const name = document.getElementById("tplName").value.trim();
+      const downloadUrl = document.getElementById("tplDownload").value.trim();
+      if (!name || !downloadUrl) return showToast("Nama & Link Download wajib diisi!", true);
+
+      const payload = {
+        name,
+        category: document.getElementById("tplCat").value,
+        author: document.getElementById("tplAuthor").value.trim() || "AjiMods",
+        size: document.getElementById("tplSize").value.trim() || "PLP File",
+        previewUrl: document.getElementById("tplPreview").value.trim(),
+        downloadUrl,
+        desc: document.getElementById("tplDesc").value.trim(),
+        updatedAt: Date.now()
+      };
+
+      const editId = document.getElementById("editId").value;
+      const btn = document.getElementById("btnSave");
+      btn.disabled = true;
+
+      try {
+        const url = editId
+          ? `${FIREBASE_URL}/templates/${editId}.json`
+          : `${FIREBASE_URL}/templates.json`;
+        const method = editId ? "PATCH" : "POST";
+
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        showToast(editId ? "Template berhasil diupdate!" : "Template berhasil diupload!");
+        resetForm();
+        await loadData();
+      } catch (err) {
+        showToast("Gagal simpan: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function editItem(id) {
+      const item = templates.find(t => t.id === id);
+      if (!item) return;
+      document.getElementById("editId").value = id;
+      document.getElementById("formTitle").textContent = "Edit Template";
+      document.getElementById("tplName").value = item.name || "";
+      document.getElementById("tplCat").value = item.category || "Logo";
+      document.getElementById("tplAuthor").value = item.author || "AjiMods";
+      document.getElementById("tplSize").value = item.size || "";
+      document.getElementById("tplPreview").value = item.previewUrl || "";
+      document.getElementById("tplDownload").value = item.downloadUrl || "";
+      document.getElementById("tplDesc").value = item.desc || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function deleteItem(id, name) {
+      if (!confirm(`Hapus "${name}"?`)) return;
+      try {
+        const res = await fetch(`${FIREBASE_URL}/templates/${id}.json`, { method: "DELETE" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        showToast("Template dihapus!");
+        await loadData();
+      } catch (err) {
+        showToast("Gagal hapus: " + err.message, true);
+      }
+    }
+
+    function resetForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("formTitle").textContent = "Tambah Template Baru";
+      document.getElementById("tplName").value = "";
+      document.getElementById("tplSize").value = "";
+      document.getElementById("tplPreview").value = "";
+      document.getElementById("tplDownload").value = "";
+      document.getElementById("tplDesc").value = "";
+    }
+
+    function renderList() {
+      const list = document.getElementById("tplList");
+      document.getElementById("tplCount").textContent = templates.length;
+
+      if (templates.length === 0) {
+        list.innerHTML = `<div style="font-size:0.8rem;color:#94a3b8;">Belum ada template.</div>`;
+        return;
+      }
+
+      list.innerHTML = templates.map(t => `
+        <div class="list-item">
+          <img src="${t.previewUrl || 'https://via.placeholder.com/100/1e293b/00f0ff?text=PLP'}"
+               onerror="this.src='https://via.placeholder.com/100/1e293b/00f0ff?text=PLP'">
+          <div class="list-info">
+            <div class="list-title">${t.name}</div>
+            <div class="list-sub">${t.category} • ${t.size} • by ${t.author}</div>
+          </div>
+          <button class="btn-edit" onclick="editItem('${t.id}')">Edit</button>
+          <button class="btn-danger" onclick="deleteItem('${t.id}', '${t.name.replace(/'/g, "\\'")}')">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
