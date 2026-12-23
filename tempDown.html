@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AjiMods - PixelLab Template Portal</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: rgba(18, 22, 33, 0.85);
+      --border: rgba(0, 240, 255, 0.2);
+      --cyan: #00f0ff;
+      --purple: #b829ea;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(184, 41, 234, 0.08), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      padding: 20px 16px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 11, 16, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .tagline { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 16px; }
+
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.2); }
+
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      color: #000;
+      font-weight: 700;
+      border: none;
+    }
+
+    .tpl-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 600px) { .tpl-grid { grid-template-columns: 1fr 1fr; } }
+
+    .tpl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .tpl-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+
+    .tpl-preview {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: #141926;
+      border-bottom: 1px solid var(--border);
+    }
+    .tpl-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .tpl-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .tpl-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(184, 41, 234, 0.2);
+      color: #e879f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(184, 41, 234, 0.4);
+    }
+    .tpl-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border-left: 2px solid var(--purple);
+      margin-bottom: 12px;
+    }
+    .btn-download {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--cyan), #00a8ff);
+      color: #05080f;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .btn-download:active { transform: scale(0.98); }
+
+    .status-msg { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.9rem; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title" id="brandName">PIXELLAB TEMPLATES</div>
+    <div class="tagline" id="brandTagline">Kumpulan Template PLP Gratis by AjiMods</div>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Cari template logo, banner, poster, thumbnail..." />
+      <div class="categories" id="categoryBar">
+        <button class="cat-btn active" onclick="filterCategory('ALL', this)">Semua</button>
+      </div>
+    </div>
+
+    <div id="tplContainer" class="tpl-grid">
+      <div class="status-msg">Menghubungkan ke server...</div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_URL = "https://ajimods-plp-default-default-rtdb.firebaseio.com";
+
+    let allTemplates = [];
+    let currentCategory = "ALL";
+
+    async function loadTemplates() {
+      const container = document.getElementById("tplContainer");
+      try {
+        const res = await fetch(`${FIREBASE_URL}/templates.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Gagal mengambil data dari Firebase");
+        const data = await res.json();
+
+        allTemplates = data
+          ? Object.entries(data).map(([id, val]) => ({ id, ...val })).reverse()
+          : [];
+
+        buildCategories(allTemplates);
+        renderTemplates();
+      } catch (err) {
+        container.innerHTML = `
+          <div class="status-msg">
+            Gagal memuat daftar template.<br>
+            <small style="color:#ef4444">${err.message}</small>
+          </div>`;
+      }
+    }
+
+    function buildCategories(items) {
+      const catBar = document.getElementById("categoryBar");
+      const cats = ["ALL", ...new Set(items.map(t => t.category).filter(Boolean))];
+      catBar.innerHTML = cats.map(c => `
+        <button class="cat-btn ${c === 'ALL' ? 'active' : ''}" onclick="filterCategory('${c}', this)">
+          ${c === 'ALL' ? 'Semua' : c}
+        </button>
+      `).join("");
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTemplates();
+    }
+
+    function renderTemplates() {
+      const container = document.getElementById("tplContainer");
+      const kw = document.getElementById("searchInput").value.toLowerCase();
+
+      const filtered = allTemplates.filter(t => {
+        const matchCat = currentCategory === "ALL" || t.category === currentCategory;
+        const matchKw = (t.name || "").toLowerCase().includes(kw) ||
+                        (t.desc || "").toLowerCase().includes(kw) ||
+                        (t.author || "").toLowerCase().includes(kw);
+        return matchCat && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="status-msg">Template tidak ditemukan.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => `
+        <div class="tpl-card">
+          <img src="${t.previewUrl || 'https://via.placeholder.com/600x340/141926/00f0ff?text=PLP+Preview'}"
+               class="tpl-preview" alt="${t.name}"
+               onerror="this.src='https://via.placeholder.com/600x340/141926/00f0ff?text=No+Preview'">
+          <div class="tpl-body">
+            <div>
+              <div class="tpl-title">${t.name}</div>
+              <div class="tpl-meta">
+                <span class="badge">${t.category || 'PLP'}</span>
+                <span>by ${t.author || 'AjiMods'}</span>
+                <span>• ${t.size || 'PLP File'}</span>
+              </div>
+              <div class="tpl-desc">${t.desc || 'Template PixelLab siap pakai (.plp).'}</div>
+            </div>
+            <a href="${t.downloadUrl}" target="_blank" class="btn-download">DOWNLOAD PLP</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderTemplates);
+    loadTemplates();
+  </script>
+</body>
+</html>
