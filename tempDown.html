@@ -142,6 +142,8 @@
       font-size: 0.85rem;
       text-decoration: none;
       letter-spacing: 0.5px;
+      border: none;
+      cursor: pointer;
     }
     .btn-download:active { transform: scale(0.98); }
 
@@ -173,6 +175,22 @@
 
     let allTemplates = [];
     let currentCategory = "ALL";
+
+    // Fungsi buka link langsung ke Chrome / browser bawaan
+    function openInBrowser(url) {
+      if (!url || url === "#") return;
+      const isAndroid = /Android/i.test(navigator.userAgent);
+
+      if (isAndroid && (url.startsWith("http://") || url.startsWith("https://"))) {
+        const cleanUrl = url.replace(/^https?:\/\//i, "");
+        const scheme = url.startsWith("https://") ? "https" : "http";
+        // Menggunakan intent Android untuk memaksa buka di Chrome / browser default
+        const intentUrl = `intent://${cleanUrl}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+        window.location.href = intentUrl;
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
 
     async function loadTemplates() {
       const container = document.getElementById("tplContainer");
@@ -230,7 +248,9 @@
         return;
       }
 
-      container.innerHTML = filtered.map(t => `
+      container.innerHTML = filtered.map(t => {
+        const safeUrl = (t.downloadUrl || "").replace(/'/g, "\\'");
+        return `
         <div class="tpl-card">
           <img src="${t.previewUrl || 'https://via.placeholder.com/600x340/141926/00f0ff?text=PLP+Preview'}"
                class="tpl-preview" alt="${t.name}"
@@ -245,10 +265,11 @@
               </div>
               <div class="tpl-desc">${t.desc || 'Template PixelLab siap pakai (.plp).'}</div>
             </div>
-            <a href="${t.downloadUrl}" target="_blank" class="btn-download">DOWNLOAD PLP</a>
+            <button type="button" onclick="openInBrowser('${safeUrl}')" class="btn-download">DOWNLOAD PLP</button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     document.getElementById("searchInput").addEventListener("input", renderTemplates);
