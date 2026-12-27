@@ -13,6 +13,22 @@
       flex-shrink: 0;
     }
 
+    .ad-slot {
+      width: 100%;
+      margin: 14px 0;
+      text-align: center;
+      overflow: hidden;
+      min-height: 10px;
+    }
+    .ad-slot-label {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
     .checkout-form {
       display: grid;
       gap: 8px;
@@ -278,6 +294,21 @@
         <div class="featured-strip" id="featuredStrip"></div>
       </section>
 
+      <!-- IKLAN ADSTERRA BANNER 320x50 (KATALOG APK) -->
+      <div class="ad-slot" id="adsterraBannerTop">
+        <span class="ad-slot-label">Iklan</span>
+        <script>
+          atOptions = {
+            'key' : '86431d2881e6fc51fb812ef7abd632de',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bellnewyork.org/22/86431d2881e6fc51fb812ef7abd632de"></script>
+      </div>
+
       <div class="cat-pills" id="categoryPills"></div>
 
       <section class="section-block">
@@ -290,6 +321,13 @@
         </div>
         <div class="app-grid" id="appGrid">
           <div class="empty-state">Menghubungkan ke server...</div>
+        </div>
+
+        <!-- IKLAN ADSTERRA NATIVE BANNER (KATALOG APK) -->
+        <div class="ad-slot" id="adsterraNativeBottom" style="margin-top:20px;">
+          <span class="ad-slot-label">Rekomendasi</span>
+          <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/292faa3be9bcd93d1bbbbf3a54b60bf8"></script>
+          <div id="container-292faa3be9bcd93d1bbbbf3a54b60bf8"></div>
         </div>
       </section>
     </div>
@@ -908,10 +946,7 @@
       if (cart.length === 0) return;
 
       const nameEl = document.getElementById("buyerNameInput");
-      const phoneEl = document.getElementById("buyerPhoneInput");
       const addressEl = document.getElementById("buyerAddressInput");
-      const cityEl = document.getElementById("buyerCityInput");
-      const noteEl = document.getElementById("buyerNoteInput");
 
       const buyer = saveBuyerInfo();
       const allDigital = cart.every(i => String(i.category || "").toLowerCase() === "digital");
