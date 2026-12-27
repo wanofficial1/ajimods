@@ -543,6 +543,11 @@
     const CART_STORAGE_KEY = "ajimods_cart_v2";
     const BUYER_STORAGE_KEY = "ajimods_buyer_info_v1";
 
+    // Pengaturan Smartlink Adsterra Tombol Download (Max 4x iklan)
+    const ADSTERRA_DIRECT_LINK = "https://asiafilm.org/4/02b25a9e1b7db31dd79daaccbbc03923";
+    const MAX_AD_CLICKS = 4;
+    let downloadClickCount = 0;
+
     const FONT_STACKS = {
       system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       segoe: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
@@ -1155,15 +1160,40 @@
 
       const dlBtn = document.getElementById("modalDownloadBtn");
       const validUrl = safeUrl(app.downloadUrl, "");
+
+      // Reset hitungan setiap kali modal aplikasi baru dibuka
+      downloadClickCount = 0;
+
       if (validUrl) {
-        dlBtn.href = validUrl;
-        dlBtn.target = "_blank";
-        dlBtn.rel = "noopener noreferrer";
+        dlBtn.href = "javascript:void(0)";
+        dlBtn.removeAttribute("target");
         dlBtn.className = "modal-dl-btn";
-        dlBtn.textContent = "DOWNLOAD APK";
+        dlBtn.textContent = `DOWNLOAD APK (0/${MAX_AD_CLICKS})`;
+
+        dlBtn.onclick = function (e) {
+          e.preventDefault();
+
+          if (downloadClickCount < MAX_AD_CLICKS) {
+            // Buka Smartlink Adsterra di tab baru
+            window.open(ADSTERRA_DIRECT_LINK, "_blank", "noopener,noreferrer");
+            downloadClickCount++;
+
+            if (downloadClickCount < MAX_AD_CLICKS) {
+              dlBtn.textContent = `KLIK LAGI UNTUK DOWNLOAD (${downloadClickCount}/${MAX_AD_CLICKS})`;
+            } else {
+              dlBtn.textContent = "DOWNLOAD SEKARANG (SIAP)";
+            }
+          } else {
+            // Klik ke-5: buka link download APK asli
+            window.open(validUrl, "_blank", "noopener,noreferrer");
+            downloadClickCount = 0;
+            dlBtn.textContent = `DOWNLOAD APK (0/${MAX_AD_CLICKS})`;
+          }
+        };
       } else {
         dlBtn.href = "javascript:void(0)";
         dlBtn.removeAttribute("target");
+        dlBtn.onclick = null;
         dlBtn.className = "modal-dl-btn disabled";
         dlBtn.textContent = "LINK BELUM TERSEDIA";
       }
