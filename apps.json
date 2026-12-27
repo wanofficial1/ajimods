@@ -38,5 +38,21 @@
       "featured": true
     }
   ],
-  "apps": []
+  "apps": [
+    {
+      "id": "pixellab-max-2-1-9-6151",
+      "name": "Pixellab Max 2.1.9",
+      "version": "V2.1.9 AjiMods",
+      "category": "Editor",
+      "size": "56,6 MB",
+      "rating": "4.0",
+      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/main/ic_laungcher.png",
+      "changelog": "Pixellab Max ini lebih stabil",
+      "downloadUrl": "https://sfile.co/oGiqBQhD4g4",
+      "featured": true,
+      "bannerTitle": "",
+      "banner": "",
+      "bannerSubtitle": ""
+    }
+  ]
 }
