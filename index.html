@@ -29,6 +29,75 @@
       margin-bottom: 4px;
     }
 
+    /* Overlay Anti-AdBlock khusus tab Katalog APK */
+    #appsView {
+      position: relative;
+    }
+    #antiAdblockOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    #antiAdblockOverlay.show {
+      display: flex;
+    }
+    .aab-card {
+      width: 100%;
+      max-width: 360px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .aab-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .aab-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+    .aab-desc {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .aab-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent, #16a34a);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .aab-btn-secondary {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background: transparent;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
     .checkout-form {
       display: grid;
       gap: 8px;
@@ -230,6 +299,20 @@
   </style>
 </head>
 <body>
+
+  <!-- Overlay Anti-AdBlock khusus Tab Katalog APK -->
+  <div id="antiAdblockOverlay">
+    <div class="aab-card">
+      <div class="aab-icon">🛡️</div>
+      <div class="aab-title">AdBlock / DNS Terdeteksi</div>
+      <div class="aab-desc">
+        Maaf, halaman <b>Katalog APK</b> tidak dapat digunakan saat <b>AdBlock</b> atau <b>Private DNS</b> pemblokir iklan aktif.<br><br>
+        Silakan matikan AdBlock/DNS di browser atau pengaturan HP Anda, lalu tekan tombol muat ulang.
+      </div>
+      <button type="button" class="aab-btn" onclick="location.reload()">Saya Sudah Matikan, Muat Ulang</button>
+      <button type="button" class="aab-btn-secondary" onclick="switchView('store')">🛍️ Tetap Buka Tab Toko</button>
+    </div>
+  </div>
 
   <header class="topbar">
     <div class="topbar-main">
@@ -492,6 +575,7 @@
     let currentView = "apps";
     let currentCategory = "ALL";
     let showAllMode = false;
+    let isAdblockDetected = false;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -621,6 +705,43 @@
       document.getElementById("cartBadge").textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
     }
 
+    function updateAdblockOverlayState() {
+      const overlay = document.getElementById("antiAdblockOverlay");
+      if (!overlay) return;
+      if (isAdblockDetected && currentView === "apps") {
+        overlay.classList.add("show");
+        document.body.style.overflow = "hidden";
+      } else {
+        overlay.classList.remove("show");
+        document.body.style.overflow = "";
+      }
+    }
+
+    async function detectAdblockAndDNS() {
+      let blocked = false;
+      try {
+        await fetch("https://bellnewyork.org/21/292faa3be9bcd93d1bbbbf3a54b60bf8", {
+          method: "HEAD",
+          mode: "no-cors",
+          cache: "no-store"
+        });
+      } catch (e) {
+        blocked = true;
+      }
+
+      setTimeout(() => {
+        const nativeBox = document.getElementById("container-292faa3be9bcd93d1bbbbf3a54b60bf8");
+        const bannerSlot = document.getElementById("adsterraBannerTop");
+        const nativeEmpty = nativeBox && nativeBox.innerHTML.trim() === "";
+        const bannerEmpty = bannerSlot && bannerSlot.querySelector("iframe") === null;
+
+        if (blocked || (nativeEmpty && bannerEmpty)) {
+          isAdblockDetected = true;
+          updateAdblockOverlayState();
+        }
+      }, 2500);
+    }
+
     function switchView(view) {
       currentView = view;
       document.getElementById("appsView").style.display = view === "apps" ? "block" : "none";
@@ -628,6 +749,7 @@
       document.getElementById("tabAppsBtn").classList.toggle("active", view === "apps");
       document.getElementById("tabStoreBtn").classList.toggle("active", view === "store");
       if (view === "store") renderProducts();
+      updateAdblockOverlayState();
     }
 
     function renderStoreProfile() {
@@ -1075,6 +1197,7 @@
     loadBuyerInfo();
     loadCart();
     loadPortalData();
+    window.addEventListener("load", detectAdblockAndDNS);
   </script>
 </body>
 </html>
