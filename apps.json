@@ -40,6 +40,21 @@
   ],
   "apps": [
     {
+      "id": "aplikasi-kasir-4244",
+      "name": "Aplikasi kasir",
+      "version": "1.0",
+      "category": "Tools",
+      "size": "2.47 MN",
+      "rating": "5.0",
+      "icon": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/main/1798787988283.png",
+      "changelog": "Aplikasi kasir lengkap gratis dari AjiMods🔥",
+      "downloadUrl": "https://sfile.co/EHluzTHEf7c",
+      "featured": false,
+      "bannerTitle": "",
+      "banner": "https://raw.githubusercontent.com/wanofficial1/ajimods/refs/heads/main/1798787874913.jpg",
+      "bannerSubtitle": ""
+    },
+    {
       "id": "pixellab-max-2-1-9-6151",
       "name": "Pixellab Max 2.1.9",
       "version": "V2.1.9 AjiMods",
