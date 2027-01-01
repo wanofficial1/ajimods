@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": ,
+  "versionName": "1.0",
   "changelog": "• Ekspor laporan PDF & CSV ke folder Qaspin\n• Penomoran file otomatis\n• Perbaikan izin penyimpanan",
   "downloadUrl": "https://github.com/ajbpr/ajimods/releases/download/v1.1/QasirPintar_1.1.apk",
   "forceUpdate": false
